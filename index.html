@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Thryv Signal · Digital CSM Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+:root{
+  --white:#ffffff;
+  --gray-25:#FCFCFD;
+  --gray-50:#F9FAFB;
+  --gray-100:#F2F4F7;
+  --gray-200:#EAECF0;
+  --gray-300:#D0D5DD;
+  --gray-400:#98A2B3;
+  --gray-500:#667085;
+  --gray-600:#475467;
+  --gray-700:#344054;
+  --gray-800:#1D2939;
+  --gray-900:#101828;
+  --orange:#FF5C00;
+  --orange-light:#FFF4EE;
+  --orange-mid:#FFCFB3;
+  --orange-dark:#CC4A00;
+  --blue:#0066FF;
+  --blue-light:#EFF4FF;
+  --blue-mid:#C7D7FD;
+  --green:#12B76A;
+  --green-light:#ECFDF3;
+  --amber:#F79009;
+  --amber-light:#FFFAEB;
+  --red:#F04438;
+  --red-light:#FEF3F2;
+  --shadow-xs:0 1px 2px rgba(16,24,40,.05);
+  --shadow-sm:0 1px 3px rgba(16,24,40,.1),0 1px 2px rgba(16,24,40,.06);
+  --shadow-md:0 4px 8px -2px rgba(16,24,40,.1),0 2px 4px -2px rgba(16,24,40,.06);
+  --shadow-lg:0 12px 16px -4px rgba(16,24,40,.08),0 4px 6px -2px rgba(16,24,40,.03);
+  --shadow-xl:0 20px 24px -4px rgba(16,24,40,.08),0 8px 8px -4px rgba(16,24,40,.03);
+  --radius-sm:6px;
+  --radius-md:8px;
+  --radius-lg:12px;
+  --radius-xl:16px;
+  --font:'Plus Jakarta Sans',sans-serif;
+  --font-serif:'Instrument Serif',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--gray-50);color:var(--gray-900);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+
+/* ─── TOPBAR ─────────────────────────────────────────── */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:60px;background:var(--white);
+  border-bottom:1px solid var(--gray-200);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;
+  box-shadow:var(--shadow-xs);
+}
+.topbar-brand{display:flex;align-items:center;gap:10px}
+.brand-logo{
+  width:42px;height:42px;border-radius:11px;
+  background:linear-gradient(145deg,#FF6B1A 0%,#FF5C00 50%,#E04E00 100%);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 8px rgba(255,92,0,.35),0 0 0 2px var(--orange-mid);
+}
+.brand-logo svg{width:18px;height:18px;fill:white}
+.brand-name{font-size:15px;font-weight:800;color:var(--gray-900);letter-spacing:-0.5px;font-family:var(--font)}
+.brand-name span{color:var(--orange);position:relative}.brand-name span::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--orange),transparent);border-radius:1px}
+.brand-tag{font-size:10px;font-weight:500;color:var(--gray-400);letter-spacing:.06em;text-transform:uppercase;margin-left:2px}
+.topbar-nav{display:flex;align-items:center;gap:2px}
+.tnav{
+  display:flex;align-items:center;gap:6px;padding:7px 12px;
+  border-radius:var(--radius-md);font-size:13px;font-weight:500;
+  color:var(--gray-500);cursor:pointer;transition:all .15s;border:none;background:none;
+}
+.tnav:hover{background:var(--gray-100);color:var(--gray-700)}
+.tnav.active{background:var(--orange-light);color:var(--orange);font-weight:600}
+.tnav i{font-size:16px}
+.tnav .badge{
+  font-size:10px;font-weight:600;padding:1px 6px;border-radius:10px;
+  background:var(--orange);color:white;margin-left:2px;
+}
+.tnav.active .badge{background:var(--orange-dark)}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.sf-chip{
+  display:flex;align-items:center;gap:6px;padding:6px 12px;
+  border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;
+  border:1.5px solid var(--gray-300);color:var(--gray-500);
+  transition:all .15s;background:white;
+}
+.sf-chip:hover{border-color:var(--gray-400);color:var(--gray-700)}
+.sf-chip.on{border-color:var(--green);color:var(--green);background:var(--green-light)}
+.sf-dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.csm-switcher{
+  display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;
+  border-radius:20px;border:1.5px solid var(--gray-200);background:white;
+  cursor:pointer;transition:all .15s;
+}
+.csm-switcher:hover{border-color:var(--orange-mid);background:var(--orange-light)}
+.csm-avatar{
+  width:26px;height:26px;border-radius:50%;
+  background:linear-gradient(135deg,var(--orange) 0%,var(--orange-dark) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:white;flex-shrink:0;
+}
+.csm-name{font-size:12px;font-weight:600;color:var(--gray-700)}
+
+/* ─── LAYOUT ─────────────────────────────────────────── */
+.shell{padding-top:60px;min-height:100vh;display:flex;flex-direction:column}
+.view{display:none;padding:28px 28px 48px;max-width:1100px;margin:0 auto;width:100%}
+.view.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── PAGE HEADER ────────────────────────────────────── */
+.ph{margin-bottom:24px;display:flex;align-items:flex-start;justify-content:space-between}
+.ph-left h1{font-size:22px;font-weight:700;color:var(--gray-900);letter-spacing:-0.4px}
+.ph-left p{font-size:13px;color:var(--gray-500);margin-top:3px}
+.ph-badge{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;
+  padding:4px 10px;border-radius:20px;letter-spacing:.04em;
+}
+.ph-badge.demo{background:var(--amber-light);color:var(--amber);border:1px solid #FEDF89}
+
+/* ─── METRIC CARDS ───────────────────────────────────── */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.mc{
+  background:var(--white);border:1px solid var(--gray-200);
+  border-radius:var(--radius-xl);padding:20px;
+  box-shadow:var(--shadow-sm);transition:box-shadow .15s;
+}
+.mc:hover{box-shadow:var(--shadow-md)}
+.mc-label{font-size:11px;font-weight:600;color:var(--gray-400);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.mc-val{font-size:32px;font-weight:700;color:var(--gray-900);line-height:1;letter-spacing:-1px}
+.mc-sub{font-size:12px;color:var(--gray-400);margin-top:6px;display:flex;align-items:center;gap:4px}
+.mc.highlight{background:linear-gradient(135deg,var(--orange) 0%,#FF8C42 100%);border-color:transparent}
+.mc.highlight .mc-label{color:rgba(255,255,255,.7)}
+.mc.highlight .mc-val{color:white}
+.mc.highlight .mc-sub{color:rgba(255,255,255,.6)}
+
+/* ─── SECTION LABEL ──────────────────────────────────── */
+.sec{
+  font-size:11px;font-weight:700;color:var(--gray-400);
+  letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:12px;display:flex;align-items:center;gap:8px;
+}
+.sec::after{content:'';flex:1;height:1px;background:var(--gray-100)}
+
+/* ─── QUEUE ──────────────────────────────────────────── */
+.queue{display:flex;flex-direction:column;gap:6px;margin-bottom:28px}
+.qrow{
+  display:grid;grid-template-columns:44px 1fr 160px 100px 130px;
+  align-items:center;gap:12px;padding:14px 18px;
+  background:var(--white);border:1px solid var(--gray-200);
+  border-radius:var(--radius-lg);cursor:pointer;
+  box-shadow:var(--shadow-xs);
+  transition:all .15s;
+}
+.qrow:hover{border-color:var(--orange-mid);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.qrow.sel{border-color:var(--orange);background:var(--orange-light);box-shadow:0 0 0 3px var(--orange-mid)}
+.step-pill{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--gray-100);display:flex;align-items:center;
+  justify-content:center;font-size:13px;font-weight:700;color:var(--gray-500);flex-shrink:0;
+}
+.qrow.sel .step-pill{background:var(--orange);color:white;box-shadow:0 2px 8px rgba(255,92,0,.4)}
+.qrow-name{font-size:13px;font-weight:600;color:var(--gray-800)}
+.qrow-intent{font-size:11px;color:var(--gray-400);margin-top:2px}
+.qrow-account{font-size:12px;color:var(--gray-500);font-weight:500}
+.qrow-due{font-size:12px;color:var(--gray-400)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 11px;border-radius:20px;border:1.5px solid transparent}
+.chip::before{content:'';width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.chip.auto{background:var(--green-light);color:var(--green);border-color:#ABEFC6}
+.chip.auto::before{background:var(--green);box-shadow:0 0 0 2px #DCFAE6}
+.chip.manual{background:var(--amber-light);color:var(--amber);border-color:#FEDF89}
+.chip.manual::before{background:var(--amber);box-shadow:0 0 0 2px #FEF0C7}
+.chip.sent{background:var(--gray-100);color:var(--gray-400);border-color:var(--gray-200)}
+.chip.sent::before{background:var(--gray-300)}
+
+/* ─── DRAFT PANEL ────────────────────────────────────── */
+.draft-card{
+  background:var(--white);border:1px solid var(--gray-200);
+  border-radius:var(--radius-xl);overflow:hidden;
+  box-shadow:var(--shadow-sm);margin-bottom:28px;
+}
+.draft-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;border-bottom:1px solid var(--gray-100);
+  background:var(--gray-25);
+}
+.dh-title{font-size:14px;font-weight:600;color:var(--gray-800)}
+.dh-meta{font-size:11px;color:var(--gray-400);margin-top:2px}
+.step-instr{
+  padding:10px 20px;background:var(--blue-light);
+  border-bottom:1px solid var(--blue-mid);
+  display:none;
+}
+.step-instr .si-label{font-size:10px;font-weight:700;color:var(--blue);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.step-instr .si-text{font-size:12px;color:#3B5BDB}
+.draft-fields{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  padding:16px 20px;border-bottom:1px solid var(--gray-100);
+}
+.field-group{display:flex;flex-direction:column;gap:5px}
+.field-label{font-size:11px;font-weight:600;color:var(--gray-500);letter-spacing:.04em;text-transform:uppercase}
+.field-input{
+  font-size:13px;padding:9px 12px;border-radius:var(--radius-md);
+  border:1.5px solid var(--gray-200);background:var(--white);
+  color:var(--gray-800);font-family:var(--font);
+  transition:border-color .15s,box-shadow .15s;
+}
+.field-input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px var(--orange-mid)}
+
+/* VALUE ADD TOGGLE */
+.va-row{padding:14px 20px;border-bottom:1px solid var(--gray-100);background:var(--gray-25)}
+.va-label{font-size:11px;font-weight:700;color:var(--gray-400);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.va-opts{display:flex;gap:8px;flex-wrap:wrap}
+.va-opt{
+  display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;
+  padding:6px 13px;border-radius:20px;cursor:pointer;
+  border:1.5px solid var(--gray-200);color:var(--gray-500);
+  background:var(--white);transition:all .15s;
+}
+.va-opt:hover{border-color:var(--gray-300);color:var(--gray-700)}
+.va-opt.active{border-color:var(--orange);background:var(--orange-light);color:var(--orange)}
+.va-opt i{font-size:14px}
+.va-opt .va-desc{font-size:11px;color:var(--gray-400);margin-left:1px}
+.va-opt.active .va-desc{color:var(--orange);opacity:.8}
+
+/* DRAFT EDITOR */
+.draft-editor{padding:16px 20px}
+.draft-ta{
+  width:100%;min-height:220px;font-size:13px;line-height:1.7;
+  color:var(--gray-800);background:var(--gray-25);
+  border:1.5px solid var(--gray-200);border-radius:var(--radius-lg);
+  padding:14px 16px;font-family:var(--font);resize:vertical;
+  transition:border-color .15s,box-shadow .15s;
+}
+.draft-ta:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px var(--orange-mid);background:var(--white)}
+.draft-actions{
+  display:flex;align-items:center;gap:8px;
+  padding:14px 20px;border-top:1px solid var(--gray-100);
+  background:var(--gray-25);flex-wrap:wrap;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:500;padding:8px 14px;
+  border-radius:var(--radius-md);border:1.5px solid var(--gray-200);
+  background:var(--white);color:var(--gray-600);cursor:pointer;
+  font-family:var(--font);transition:all .15s;white-space:nowrap;
+  box-shadow:var(--shadow-xs);
+}
+.btn:hover{border-color:var(--gray-300);color:var(--gray-800);box-shadow:var(--shadow-sm)}
+.btn.primary{
+  background:var(--orange);border-color:var(--orange);color:white;
+  box-shadow:0 1px 2px rgba(255,92,0,.3);
+}
+.btn.primary:hover{background:var(--orange-dark);border-color:var(--orange-dark);box-shadow:0 2px 8px rgba(255,92,0,.4)}
+.btn.success{background:var(--green-light);border-color:#ABEFC6;color:var(--green)}
+.btn.success:hover{background:#DCFAE6;box-shadow:var(--shadow-sm)}
+.btn.sfbtn{background:var(--blue-light);border-color:var(--blue-mid);color:var(--blue)}
+.btn.sfbtn:hover{background:#D1E0FF;box-shadow:var(--shadow-sm)}
+.btn i{font-size:15px}
+.btn-spacer{flex:1}
+
+/* ─── CHAT ───────────────────────────────────────────── */
+.chat-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-sm)}
+.chat-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--gray-100);background:var(--gray-25)}
+.chat-head-left{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--gray-700)}
+.chat-msgs{padding:16px;min-height:120px;max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;gap:9px;align-items:flex-start}
+.msg.user{flex-direction:row-reverse}
+.av{
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;flex-shrink:0;
+}
+.av.ai{background:linear-gradient(135deg,var(--orange),var(--orange-dark));color:white;box-shadow:0 2px 6px rgba(255,92,0,.3)}
+.av.user{background:var(--gray-100);color:var(--gray-500);border:1.5px solid var(--gray-200)}
+.bubble{
+  font-size:13px;line-height:1.6;padding:10px 14px;
+  border-radius:12px;max-width:82%;
+}
+.msg:not(.user) .bubble{background:var(--gray-50);border:1px solid var(--gray-200);color:var(--gray-700)}
+.msg.user .bubble{background:var(--orange-light);border:1px solid var(--orange-mid);color:var(--orange-dark)}
+.typing-dots{display:flex;gap:4px;padding:4px 2px;align-items:center}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--gray-300);animation:bounce 1.2s ease-in-out infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,80%,100%{opacity:.4;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.chat-in{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--gray-100);background:var(--gray-25)}
+.chat-input{
+  flex:1;font-size:13px;padding:9px 14px;border-radius:var(--radius-md);
+  border:1.5px solid var(--gray-200);background:var(--white);
+  color:var(--gray-800);font-family:var(--font);
+  transition:border-color .15s,box-shadow .15s;
+}
+.chat-input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px var(--orange-mid)}
+.chat-send{
+  width:36px;height:36px;border-radius:var(--radius-md);
+  background:var(--orange);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 2px rgba(255,92,0,.3);transition:all .15s;
+}
+.chat-send:hover{background:var(--orange-dark);box-shadow:0 2px 8px rgba(255,92,0,.4)}
+.chat-send i{font-size:16px;color:white}
+.chat-status{display:flex;align-items:center;gap:6px;padding:8px 16px;background:var(--gray-25);border-top:1px solid var(--gray-100);font-size:11px;color:var(--gray-400)}
+
+/* ─── AD HOC ─────────────────────────────────────────── */
+.adhoc-fields{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;
+  background:var(--white);border:1px solid var(--gray-200);
+  border-radius:var(--radius-lg);padding:16px 20px;
+  margin-bottom:16px;box-shadow:var(--shadow-xs);
+}
+.type-select{
+  width:100%;font-size:13px;padding:9px 12px;
+  border-radius:var(--radius-md);border:1.5px solid var(--gray-200);
+  background:var(--white);color:var(--gray-700);font-family:var(--font);
+  transition:border-color .15s;
+}
+.type-select:focus{outline:none;border-color:var(--orange)}
+
+/* ─── HEALTH GRID ────────────────────────────────────── */
+.health-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.hcard{
+  background:var(--white);border:1px solid var(--gray-200);
+  border-radius:var(--radius-xl);padding:18px;
+  box-shadow:var(--shadow-sm);transition:all .15s;
+}
+.hcard:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.hc-name{font-size:14px;font-weight:600;color:var(--gray-800)}
+.hc-step{font-size:11px;color:var(--gray-400);margin-top:3px}
+.hc-chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 11px;border-radius:20px;margin-top:10px;border:1.5px solid transparent}
+.hc-chip::before{content:'';width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.hc-chip.behind{background:var(--red-light);color:var(--red);border-color:#FECDCA}
+.hc-chip.behind::before{background:var(--red);box-shadow:0 0 0 2px #FEE4E2}
+.hc-chip.due{background:var(--amber-light);color:var(--amber);border-color:#FEDF89}
+.hc-chip.due::before{background:var(--amber);box-shadow:0 0 0 2px #FEF0C7}
+.hc-chip.ontrack{background:var(--green-light);color:var(--green);border-color:#ABEFC6}
+.hc-chip.ontrack::before{background:var(--green);box-shadow:0 0 0 2px #DCFAE6}
+.hc-days{font-size:12px;color:var(--gray-400);margin-top:6px}
+
+/* ─── RENEWAL QUEUE ──────────────────────────────────── */
+.renewal-row{
+  display:grid;grid-template-columns:52px 1fr 130px 110px 130px;
+  align-items:center;gap:12px;padding:14px 18px;
+  background:var(--white);border:1px solid var(--gray-200);
+  border-radius:var(--radius-lg);box-shadow:var(--shadow-xs);
+  transition:all .15s;
+}
+.renewal-row:hover{box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.day-pill{
+  width:44px;height:44px;border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:14px;font-weight:800;line-height:1;
+}
+.day-pill.urgent{background:var(--red-light);color:var(--red)}
+.day-pill.warning{background:var(--amber-light);color:var(--amber)}
+.day-pill.good{background:var(--green-light);color:var(--green)}
+.day-pill span{font-size:9px;font-weight:600;opacity:.7;text-transform:uppercase;letter-spacing:.04em}
+
+/* ─── PROFILE CARDS ──────────────────────────────────── */
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px;margin-bottom:24px}
+.profile-card{
+  background:var(--white);border:2px solid var(--gray-200);
+  border-radius:var(--radius-xl);padding:20px;cursor:pointer;
+  box-shadow:var(--shadow-sm);transition:all .2s;
+}
+.profile-card:hover{border-color:var(--orange-mid);box-shadow:var(--shadow-md)}
+.profile-card.active{border-color:var(--orange);background:var(--orange-light);box-shadow:0 0 0 4px var(--orange-mid)}
+.pc-avatar{
+  width:44px;height:44px;border-radius:12px;
+  background:linear-gradient(135deg,var(--orange),var(--orange-dark));
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:800;color:white;margin-bottom:12px;
+  box-shadow:0 4px 12px rgba(255,92,0,.3);
+}
+.pc-name{font-size:15px;font-weight:700;color:var(--gray-800)}
+.pc-title{font-size:12px;color:var(--gray-400);margin-top:2px}
+.pc-phone{font-size:12px;color:var(--gray-500);margin-top:8px;font-weight:500}
+.pc-scheduler{font-size:11px;color:var(--orange);margin-top:4px;font-weight:500}
+.profile-card.active .pc-name{color:var(--orange-dark)}
+.sig-preview{
+  background:var(--white);border:1.5px solid var(--gray-200);
+  border-radius:var(--radius-lg);padding:16px 20px;
+  font-size:13px;color:var(--gray-600);line-height:1.7;
+  white-space:pre-line;max-width:400px;
+  box-shadow:var(--shadow-xs);
+}
+.sig-label{font-size:11px;font-weight:700;color:var(--gray-400);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+
+/* ─── KB CARDS ───────────────────────────────────────── */
+.kb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.kb-card{
+  background:var(--white);border:1.5px solid var(--gray-200);
+  border-radius:var(--radius-xl);padding:18px;cursor:pointer;
+  box-shadow:var(--shadow-xs);transition:all .18s;
+}
+.kb-card:hover{border-color:var(--orange-mid);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.kb-card-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--orange-light);display:flex;align-items:center;
+  justify-content:center;margin-bottom:12px;
+}
+.kb-card-icon i{font-size:18px;color:var(--orange)}
+.kb-card-name{font-size:13px;font-weight:600;color:var(--gray-800)}
+.kb-card-desc{font-size:11px;color:var(--gray-400);margin-top:4px;line-height:1.4}
+.kb-card-cta{font-size:11px;font-weight:600;color:var(--orange);margin-top:10px;display:flex;align-items:center;gap:4px}
+
+/* ─── OBJECTION PANEL ────────────────────────────────── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:0}
+
+/* ─── PROFILE MODAL OVERLAY ──────────────────────────── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(16,24,40,.4);
+  z-index:200;display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(4px);
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--white);border-radius:var(--radius-xl);
+  padding:28px;width:580px;max-width:90vw;
+  box-shadow:var(--shadow-xl);animation:modalIn .2s ease;
+}
+@keyframes modalIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.modal-title{font-size:18px;font-weight:700;color:var(--gray-900)}
+.modal-close{width:32px;height:32px;border-radius:var(--radius-md);border:1.5px solid var(--gray-200);background:white;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gray-400)}
+.modal-close:hover{background:var(--gray-100);color:var(--gray-600)}
+
+
+/* ─── PREMIUM ENHANCEMENTS ───────────────────────────── */
+/* Subtle page gradient background */
+body { background: linear-gradient(160deg, #F9FAFB 0%, #F2F4F7 100%); min-height: 100vh; }
+
+/* Brand logo pulse animation */
+.brand-logo { animation: logoPulse 3s ease-in-out infinite; }
+@keyframes logoPulse { 0%,100%{ box-shadow:0 0 0 3px var(--orange-mid) } 50%{ box-shadow:0 0 0 5px var(--orange-mid),0 0 20px rgba(255,92,0,.15) } }
+
+/* Topbar subtle gradient */
+.topbar { background: linear-gradient(to right, #ffffff, #FAFAFA); }
+
+/* Active nav glow */
+.tnav.active { box-shadow: 0 0 0 1px var(--orange-mid), inset 0 1px 0 rgba(255,255,255,.8); }
+
+/* Queue row left accent on select */
+.qrow.sel { border-left: 3px solid var(--orange); padding-left: 15px; }
+
+/* Metric card hover lift */
+.mc { transition: box-shadow .2s, transform .2s; }
+.mc:hover { transform: translateY(-2px); }
+.mc.highlight { background: linear-gradient(135deg, #FF5C00 0%, #FF8C42 60%, #FFB347 100%); position:relative; overflow:hidden; }
+.mc.highlight::after { content:''; position:absolute; inset:0; background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Ccircle fill='%23ffffff' opacity='0.04' cx='20' cy='20' r='20'/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* Draft card focus ring */
+.draft-card:focus-within { box-shadow: var(--shadow-md); border-color: var(--orange-mid); }
+
+/* KB card shimmer on hover */
+.kb-card { position: relative; overflow: hidden; }
+.kb-card::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,transparent 0%,rgba(255,92,0,.04) 100%); opacity:0; transition:opacity .2s; }
+.kb-card:hover::after { opacity:1; }
+
+/* Tool card consistent shadow */
+.tool-card { transition: box-shadow .15s; }
+.tool-card:focus-within { box-shadow: var(--shadow-md); }
+
+/* Chat send button pulse on focus */
+.chat-send:focus { outline:none; box-shadow: 0 0 0 3px var(--orange-mid); }
+
+/* Renewal day pills improved */
+.day-pill { font-family: var(--font); letter-spacing: -0.5px; border: 1.5px solid transparent; }
+.day-pill.urgent { border-color: #FECDCA; }
+.day-pill.warning { border-color: #FEDF89; }
+.day-pill.good { border-color: #ABEFC6; }
+
+/* Profile card avatar hover */
+.profile-card:hover .pc-avatar { transform: scale(1.05); box-shadow: 0 6px 16px rgba(255,92,0,.4); }
+.pc-avatar { transition: transform .2s, box-shadow .2s; }
+
+/* SMS bubble polish */
+.sms-bubble { box-shadow: 0 2px 12px rgba(255,92,0,.2); }
+
+/* Step pill glow on active */
+.qrow.sel .step-pill { box-shadow: 0 3px 10px rgba(255,92,0,.5); transform: scale(1.05); transition: all .15s; }
+
+/* Smooth page transitions */
+.view { animation: pageIn .25s cubic-bezier(.16,1,.3,1) both; }
+@keyframes demoPulse { 0%,100%{ opacity:1 } 50%{ opacity:.7 } }
+@keyframes pageIn { from{ opacity:0; transform:translateY(10px) } to{ opacity:1; transform:translateY(0) } }
+
+/* Bottom status bar polish */
+.chat-status { border-top: 1px solid var(--gray-100); letter-spacing: .02em; }
+
+/* Section label upgrade */
+.sec { font-size: 10px; letter-spacing: .1em; }
+
+/* Empty state polish */
+.draft-ta::placeholder { color: var(--gray-300); }
+.field-input::placeholder { color: var(--gray-300); }
+.chat-input::placeholder { color: var(--gray-300); }
+
+/* Topbar nav badge upgrade */
+.tnav .badge { font-size: 9px; padding: 2px 6px; vertical-align: middle; letter-spacing: .03em; }
+
+/* Modal backdrop */
+.modal-overlay { animation: fadeOverlay .2s ease; }
+@keyframes fadeOverlay { from{ opacity:0 } to{ opacity:1 } }
+
+/* Scrollable queue max height */
+.queue { max-height: 340px; overflow-y: auto; padding-right: 2px; }
+
+
+/* ─── LOADING SPINNER ────────────────────────────────── */
+.generating-state { display: flex; align-items: center; gap: 10px; padding: 14px 16px; color: var(--gray-400); font-size: 13px; }
+.spinner { width: 18px; height: 18px; border: 2px solid var(--orange-mid); border-top-color: var(--orange); border-radius: 50%; animation: spin .7s linear infinite; flex-shrink: 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.draft-ta.loading { background: var(--gray-25); color: var(--gray-300); pointer-events: none; }
+
+/* ─── SEND MODE TOGGLE ───────────────────────────────────── */
+.mode-toggle{display:flex;align-items:center;gap:8px;cursor:pointer;padding:5px 10px;border-radius:20px;border:1.5px solid var(--gray-200);background:var(--white);transition:all .15s}
+.mode-toggle:hover{border-color:var(--orange-mid);background:var(--orange-light)}
+.mode-track{width:36px;height:20px;border-radius:10px;background:var(--orange);position:relative;transition:background .2s;flex-shrink:0;box-shadow:inset 0 1px 3px rgba(0,0,0,.15)}
+.mode-track.review-mode{background:#0066FF}
+.mode-thumb{width:16px;height:16px;border-radius:50%;background:white;position:absolute;top:2px;left:2px;transition:transform .2s cubic-bezier(.34,1.56,.64,1);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.mode-thumb.review-mode{transform:translateX(16px)}
+.mode-labels{display:flex;flex-direction:column;gap:0}
+.mode-label{font-size:10px;font-weight:600;letter-spacing:.04em;line-height:1.3;transition:color .2s}
+.mode-banner{width:100%;padding:7px 24px;font-size:12px;font-weight:500;display:none;align-items:center;justify-content:center;gap:8px;border-bottom-width:1px}
+.mode-banner.auto-banner{background:var(--orange-light);color:var(--orange-dark);border-bottom:1px solid var(--orange-mid)}
+.mode-banner.review-banner{background:var(--blue-light);color:#1D4ED8;border-bottom:1px solid var(--blue-mid)}
+
+
+/* ─── SCROLLBAR ──────────────────────────────────────── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--gray-200);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--gray-300)}
+
+/* ─── PRE-CALL / POST-CALL / SMS ─────────────────────── */
+.tool-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:20px}
+.tool-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--gray-100);background:var(--gray-25)}
+.tool-head-title{font-size:14px;font-weight:600;color:var(--gray-800)}
+.tool-head-sub{font-size:11px;color:var(--gray-400);margin-top:1px}
+.tool-body{padding:16px 20px;border-bottom:1px solid var(--gray-100)}
+.tool-footer{display:flex;gap:8px;padding:12px 20px;background:var(--gray-25);flex-wrap:wrap;align-items:center}
+.sms-preview-wrap{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:20px;max-width:300px;margin-top:20px}
+.sms-preview-label{font-size:10px;font-weight:700;color:var(--gray-400);letter-spacing:.06em;text-transform:uppercase;text-align:center;margin-bottom:12px}
+.sms-bubble{background:var(--orange);border-radius:18px 18px 4px 18px;padding:10px 14px;font-size:13px;color:white;line-height:1.5;word-break:break-word}
+.sms-count{font-size:10px;color:var(--gray-400);text-align:right;margin-top:6px}
+.char-counter{font-size:12px;font-weight:500}
+.char-ok{color:var(--gray-400)}
+.char-warn{color:var(--amber)}
+.char-over{color:var(--red)}
+</style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION BAR -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="brand-logo">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <!-- Signal radiating bars — grows from bottom center -->
+        <rect x="10.5" y="12" width="3" height="6" rx="1" fill="white" opacity="1"/>
+        <rect x="7" y="9" width="2.5" height="9" rx="1" fill="white" opacity="0.85"/>
+        <rect x="14.5" y="9" width="2.5" height="9" rx="1" fill="white" opacity="0.85"/>
+        <rect x="3.5" y="6" width="2.5" height="12" rx="1" fill="white" opacity="0.6"/>
+        <rect x="18" y="6" width="2.5" height="12" rx="1" fill="white" opacity="0.6"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">Thryv <span>Signal</span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600;color:var(--orange);letter-spacing:.05em;padding:2px 8px;border-radius:10px;background:var(--orange-light);border:1px solid var(--orange-mid)"><span style="width:6px;height:6px;border-radius:50%;background:var(--orange);display:inline-block;animation:logoPulse 2s ease-in-out infinite"></span>LIVE</div>
+  </div>
+
+  <nav class="topbar-nav">
+    <button class="tnav active" onclick="showView('queue')" id="nav-queue">
+      <i class="ti ti-layout-list"></i> Email Queue <span class="badge">8</span>
+    </button>
+    <button class="tnav" onclick="showView('adhoc')" id="nav-adhoc">
+      <i class="ti ti-pencil"></i> Draft Email
+    </button>
+    <button class="tnav" onclick="showView('health')" id="nav-health">
+      <i class="ti ti-activity-heartbeat"></i> Account Health <span class="badge" style="background:var(--red)">3</span>
+    </button>
+    <button class="tnav" onclick="showView('renewal')" id="nav-renewal">
+      <i class="ti ti-alarm"></i> Renewal Alerts <span class="badge" style="background:var(--amber)">4</span>
+    </button>
+    <button class="tnav" onclick="showView('objection')" id="nav-objection">
+      <i class="ti ti-shield-check"></i> Objections
+    </button>
+    <button class="tnav" onclick="showView('callprep')" id="nav-callprep">
+      <i class="ti ti-phone-call"></i> Pre-Call
+    </button>
+    <button class="tnav" onclick="showView('followup')" id="nav-followup">
+      <i class="ti ti-notes"></i> Follow-Up
+    </button>
+    <button class="tnav" onclick="showView('sms')" id="nav-sms">
+      <i class="ti ti-message"></i> SMS
+    </button>
+    <button class="tnav" onclick="showView('kb')" id="nav-kb">
+      <i class="ti ti-books"></i> Knowledge
+    </button>
+  </nav>
+
+  <div class="topbar-right">
+    <!-- Send Mode Toggle -->
+    <div class="mode-toggle" id="modeToggle" onclick="toggleSendMode()" title="Toggle between Auto-Send and Review mode">
+      <div class="mode-track" id="modeTrack">
+        <div class="mode-thumb" id="modeThumb"></div>
+      </div>
+      <div class="mode-labels">
+        <span class="mode-label" id="modeLabelAuto" style="color:var(--orange);font-weight:700">Auto</span>
+        <span class="mode-label" id="modeLabelReview" style="color:var(--gray-300)">Review</span>
+      </div>
+    </div>
+    <div class="sf-chip" style="cursor:default;opacity:.6" title="Conquer integration pending admin confirmation"><div class="sf-dot" style="background:var(--amber)"></div><span>Conquer pending</span></div>
+    <div class="sf-chip" id="sfChip" onclick="toggleSF()">
+      <div class="sf-dot" id="sfDot"></div>
+      <span id="sfLabel">Connect Salesforce</span>
+    </div>
+    <div class="csm-switcher" onclick="showModal()" style="cursor:pointer">
+      <div class="csm-avatar" id="csmAvatar">JC</div>
+      <div class="csm-name" id="csmNameTop">Joseph Carmona</div>
+      <i class="ti ti-chevron-down" style="font-size:13px;color:var(--gray-400)"></i>
+    </div>
+  </div>
+</header>
+
+<!-- PROFILE MODAL -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">Switch CSM profile</div>
+      <button class="modal-close" onclick="hideModal()"><i class="ti ti-x" style="font-size:16px"></i></button>
+    </div>
+    <div class="profile-grid">
+      <div class="profile-card" id="card-joseph" onclick="selectCSM('joseph')">
+        <div class="pc-avatar">JC</div>
+        <div class="pc-name">Joseph Carmona</div>
+        <div class="pc-title">Client Success Manager</div>
+        <div class="pc-phone">(937) 297-2513</div>
+        <div class="pc-scheduler"><i class="ti ti-video" style="font-size:12px;vertical-align:-1px;margin-right:3px"></i>Zoom scheduler ready</div>
+      </div>
+      <div class="profile-card" id="card-sarah" onclick="selectCSM('sarah')">
+        <div class="pc-avatar">SS</div>
+        <div class="pc-name">Sarah Swanson</div>
+        <div class="pc-title">Client Success Manager</div>
+        <div class="pc-phone">(972) 453-3449</div>
+        <div class="pc-scheduler"><i class="ti ti-video" style="font-size:12px;vertical-align:-1px;margin-right:3px"></i>Zoom scheduler ready</div>
+      </div>
+    </div>
+    <div class="sig-label">Active signature preview</div>
+    <div class="sig-preview" id="sigPreviewModal"></div>
+  </div>
+</div>
+
+<div class="shell">
+<!-- MODE BANNER -->
+<div class="mode-banner auto-banner" id="modeBanner" style="display:none">
+  <i class="ti ti-send" style="font-size:14px"></i>
+  <span id="modeBannerText">Auto-Send Mode active · Steps 1, 2, 5, and 6 will send automatically on their due dates. Steps 3, 4, 7, and 8 require your approval.</span>
+</div>
+
+<!-- ══ EMAIL QUEUE ══════════════════════════════════════ -->
+<div class="view active" id="view-queue">
+  <div class="ph">
+    <div class="ph-left">
+      <h1>Email Queue</h1>
+      <p>Digital CSM Cadence · AI-Powered Client Intelligence · 8-Step Engagement Flow</p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn sfbtn" id="sfSyncBtn" onclick="syncFromSalesforce()" style="font-size:12px;padding:6px 14px;gap:5px">
+        <i class="ti ti-refresh" id="sfSyncIcon" style="font-size:14px"></i> Sync from Salesforce
+      </button>
+      <span class="ph-badge demo" style="animation:demoPulse 2s ease-in-out infinite"><i class="ti ti-flask" style="font-size:12px"></i> Demo</span>
+      <span style="font-size:11px;color:var(--gray-400)">Add API key to go live</span>
+    </div>
+  </div>
+  <div class="metrics">
+    <div class="mc highlight">
+      <div class="mc-label">Due today</div>
+      <div class="mc-val">2</div>
+      <div class="mc-sub"><i class="ti ti-arrow-up-right" style="font-size:13px"></i> Steps ready to send</div>
+    </div>
+    <div class="mc">
+      <div class="mc-label">In cadence</div>
+      <div class="mc-val">12</div>
+      <div class="mc-sub">Active accounts</div>
+    </div>
+    <div class="mc">
+      <div class="mc-label">Pending approval</div>
+      <div class="mc-val" id="mPending">2</div>
+      <div class="mc-sub">Awaiting CSM review</div>
+    </div>
+    <div class="mc">
+      <div class="mc-label">Sent this month</div>
+      <div class="mc-val" id="mSent">9</div>
+      <div class="mc-sub">Emails delivered</div>
+    </div>
+  </div>
+  <div class="sec">Email queue</div>
+  <div style="display:grid;grid-template-columns:44px 1fr 160px 100px 130px;gap:12px;padding:0 18px 8px;margin-bottom:2px">
+    <div style="font-size:10px;font-weight:700;color:var(--gray-400);letter-spacing:.07em;text-transform:uppercase"></div>
+    <div style="font-size:10px;font-weight:700;color:var(--gray-400);letter-spacing:.07em;text-transform:uppercase">Cadence step</div>
+    <div style="font-size:10px;font-weight:700;color:var(--gray-400);letter-spacing:.07em;text-transform:uppercase">Account</div>
+    <div style="font-size:10px;font-weight:700;color:var(--gray-400);letter-spacing:.07em;text-transform:uppercase">Due date</div>
+    <div style="font-size:10px;font-weight:700;color:var(--gray-400);letter-spacing:.07em;text-transform:uppercase">Send status</div>
+  </div>
+  <div class="queue" id="queueList"></div>
+  <div class="draft-card" id="draftPanel">
+    <div class="draft-head">
+      <div>
+        <div class="dh-title" id="draftTitle">Select a step above to load its template</div>
+        <div class="dh-meta" id="draftMeta">Choose an account from the queue to get started</div>
+      </div>
+      <div id="stepChipWrap"></div>
+    </div>
+    <div class="step-instr" id="stepInstr">
+      <div class="si-label">CSM instructions</div>
+      <div class="si-text" id="instrText"></div>
+    </div>
+    <div class="draft-fields">
+      <div class="field-group">
+        <div class="field-label">Client first name</div>
+        <input class="field-input" id="clientName" placeholder="e.g. Sarah"/>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Key detail · usage stat or feature</div>
+        <input class="field-input" id="clientDetail" placeholder="e.g. 47 leads captured last month"/>
+      </div>
+    </div>
+    <div class="va-row" id="vaRow">
+      <div class="va-label">Value add <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--gray-300)">· Select one to include in this draft</span></div>
+      <div class="va-opts">
+        <div class="va-opt active" id="va-none" onclick="selectVA('none')"><i class="ti ti-minus"></i> None</div>
+        <div class="va-opt" id="va-tip" onclick="selectVA('tip')"><i class="ti ti-bulb"></i> Tip <span class="va-desc">Quick best practice</span></div>
+        <div class="va-opt" id="va-challenge" onclick="selectVA('challenge')"><i class="ti ti-trophy"></i> Challenge <span class="va-desc">Goal before next touchpoint</span></div>
+        <div class="va-opt" id="va-nextstep" onclick="selectVA('nextstep')"><i class="ti ti-arrow-right"></i> Next step <span class="va-desc">Specific client action</span></div>
+        <div class="va-opt" id="va-roi" onclick="selectVA('roi')"><i class="ti ti-chart-bar"></i> ROI stat <span class="va-desc">Business impact insight</span></div>
+      </div>
+    </div>
+    <div class="draft-editor">
+      <textarea class="draft-ta" id="draftText" placeholder="Template loads here when you select a step. Fill in the fields above and hit Generate Draft."></textarea>
+    </div>
+    <div id="schedulerBar" style="display:none;padding:8px 20px;background:var(--orange-light);border-top:1px solid var(--orange-mid);display:flex;align-items:center;gap:8px;font-size:12px;color:var(--orange-dark)">
+      <i class="ti ti-calendar" style="font-size:14px;color:var(--orange)"></i>
+      <span style="font-weight:500">Scheduler link:</span>
+      <a id="schedulerHref" href="#" target="_blank" style="color:var(--orange);font-weight:600;text-decoration:underline;word-break:break-all"></a>
+    </div>
+    <div class="draft-actions">
+      <button class="btn primary" onclick="generateDraft()"><i class="ti ti-sparkles"></i> Generate draft</button>
+      <button class="btn" onclick="loadRaw()"><i class="ti ti-file-text"></i> Load template</button>
+      <button class="btn" onclick="generateDraft()"><i class="ti ti-refresh"></i> Regenerate</button>
+      <div class="btn-spacer"></div>
+      <button class="btn success" onclick="approveDraft()"><i class="ti ti-check"></i> Approve</button>
+      <button class="btn sfbtn" onclick="markSent()"><i class="ti ti-send"></i> Send via Salesforce</button>
+    </div>
+  </div>
+  <div class="sec">Ask the agent</div>
+  <div class="chat-card">
+    <div class="chat-head">
+      <div class="chat-head-left"><div class="av ai" style="width:26px;height:26px;font-size:10px">AI</div> Agent chat</div>
+    </div>
+    <div class="chat-msgs" id="chatBox">
+      <div class="msg"><div class="av ai">AI</div><div class="bubble">Select a step from the queue to load its template and generate a personalized draft. You can also ask me anything about the cadence, a specific account, or email strategy.</div></div>
+    </div>
+    <div class="chat-in">
+      <input class="chat-input" id="chatInput" placeholder="Ask about a step, account strategy, or cadence logic..." onkeydown="if(event.key==='Enter')chatSend()"/>
+      <button class="chat-send" onclick="chatSend()"><i class="ti ti-arrow-up"></i></button>
+    </div>
+    <div class="chat-status">
+      <div class="sf-dot" id="agentDot" style="background:var(--red)"></div>
+      <span id="agentStatus">Agent ready · Salesforce not connected</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ AD HOC EMAIL ══════════════════════════════════════ -->
+<div class="view" id="view-adhoc">
+  <div class="ph"><div class="ph-left"><h1>Draft Email</h1><p>Custom Client Email · Outside the Cadence Flow</p></div></div>
+  <div class="adhoc-fields">
+    <div class="field-group"><div class="field-label">Client name</div><input class="field-input" id="adhocClient" placeholder="Client first name"/></div>
+    <div class="field-group"><div class="field-label">Email type</div>
+      <select class="type-select" id="adhocType">
+        <option value="checkin">General check-in</option>
+        <option value="followup">Follow-up on open item</option>
+        <option value="upsell">Upsell or expansion</option>
+        <option value="atrisk">At-risk account outreach</option>
+        <option value="renewal">Renewal conversation</option>
+        <option value="congratulations">Account win or milestone</option>
+      </select>
+    </div>
+    <div class="field-group"><div class="field-label">Context or notes</div><input class="field-input" id="adhocContext" placeholder="Key detail, issue, or talking point"/></div>
+  </div>
+  <div class="draft-card">
+    <div class="draft-head"><div><div class="dh-title">Custom email draft</div><div class="dh-meta">Outside the 8-step cadence</div></div></div>
+    <div class="draft-editor"><textarea class="draft-ta" id="adhocText" placeholder="Fill in the fields above and hit Generate to draft a custom email."></textarea></div>
+    <div class="draft-actions">
+      <button class="btn primary" onclick="generateAdhoc()"><i class="ti ti-sparkles"></i> Generate draft</button>
+      <button class="btn" onclick="generateAdhoc()"><i class="ti ti-refresh"></i> Regenerate</button>
+      <div class="btn-spacer"></div>
+      <button class="btn sfbtn" onclick="alert('Connect Salesforce to enable direct send.')"><i class="ti ti-send"></i> Send via Salesforce</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ACCOUNT HEALTH ═══════════════════════════════════ -->
+<div class="view" id="view-health">
+  <div class="ph"><div class="ph-left"><h1>Account Health</h1><p>Cadence Status · At-Risk Flags · Full Book of Business</p></div></div>
+  <div class="sec">Status overview</div>
+  <div class="health-grid">
+    <div class="hcard"><div class="hc-name">Johnson's Plumbing</div><div class="hc-step">Step 1 · Highlight Email</div><div class="hc-chip behind"><i class="ti ti-alert-circle" style="font-size:12px"></i> Behind schedule</div><div class="hc-days">12 days overdue</div></div>
+    <div class="hcard"><div class="hc-name">Main Street Dental</div><div class="hc-step">Step 2 · Content Reminder</div><div class="hc-chip due"><i class="ti ti-clock" style="font-size:12px"></i> Due today</div><div class="hc-days">Send window open</div></div>
+    <div class="hcard"><div class="hc-name">Rivera Tax Group</div><div class="hc-step">Step 3 · 15-Min Check-In</div><div class="hc-chip behind"><i class="ti ti-alert-circle" style="font-size:12px"></i> Behind schedule</div><div class="hc-days">7 days overdue</div></div>
+    <div class="hcard"><div class="hc-name">Bloom Aesthetics</div><div class="hc-step">Step 4 · Value + Opportunity</div><div class="hc-chip ontrack"><i class="ti ti-check" style="font-size:12px"></i> On track</div><div class="hc-days">Due in 3 days</div></div>
+    <div class="hcard"><div class="hc-name">Peak Performance Gym</div><div class="hc-step">Step 5 · Feature Discovery</div><div class="hc-chip ontrack"><i class="ti ti-check" style="font-size:12px"></i> On track</div><div class="hc-days">Due in 5 days</div></div>
+    <div class="hcard"><div class="hc-name">Torres Law Firm</div><div class="hc-step">Step 8 · Celebration Video</div><div class="hc-chip behind"><i class="ti ti-alert-circle" style="font-size:12px"></i> Behind schedule</div><div class="hc-days">4 days overdue</div></div>
+  </div>
+  <div class="sec">Health summary</div>
+  <div class="chat-card">
+    <div class="chat-msgs" id="healthChat" style="min-height:80px;max-height:200px"><div class="msg"><div class="av ai">AI</div><div class="bubble">3 accounts are behind on their cadence steps. Ask me for a prioritized action list, call prep for any account, or a draft outreach.</div></div></div>
+    <div class="chat-in"><input class="chat-input" id="healthChatInput" placeholder="Ask about a flagged account or request a prioritized action plan..." onkeydown="if(event.key==='Enter')healthChatSend()"/><button class="chat-send" onclick="healthChatSend()"><i class="ti ti-arrow-up"></i></button></div>
+  </div>
+</div>
+
+<!-- ══ RENEWAL ALERTS ════════════════════════════════════ -->
+<div class="view" id="view-renewal">
+  <div class="ph"><div class="ph-left"><h1>Renewal Alerts</h1><p>Renewal Timeline · 90, 60, and 30-Day Action Windows</p></div></div>
+  <div class="sec">Renewal timeline</div>
+  <div class="queue" style="margin-bottom:24px">
+    <div class="renewal-row"><div class="day-pill urgent">30<span>days</span></div><div><div class="qrow-name">Lakeside Dentistry</div><div class="qrow-intent">High usage · 94 reviews · Step 7 complete</div></div><div style="font-size:12px;color:var(--gray-400)">Renews June 1</div><div><span class="chip manual">Action needed</span></div><div><button class="btn success" style="font-size:11px;padding:5px 10px" onclick="renewalBrief('Lakeside Dentistry','30','high')"><i class="ti ti-file-text"></i> Prep brief</button></div></div>
+    <div class="renewal-row"><div class="day-pill urgent">30<span>days</span></div><div><div class="qrow-name">Rivera Tax Group</div><div class="qrow-intent">Low engagement · Step 3 overdue · At risk</div></div><div style="font-size:12px;color:var(--gray-400)">Renews June 8</div><div><span class="chip manual" style="background:var(--red-light);color:var(--red)">At risk</span></div><div><button class="btn success" style="font-size:11px;padding:5px 10px" onclick="renewalBrief('Rivera Tax Group','30','low')"><i class="ti ti-file-text"></i> Prep brief</button></div></div>
+    <div class="renewal-row"><div class="day-pill warning">60<span>days</span></div><div><div class="qrow-name">Bloom Aesthetics</div><div class="qrow-intent">Medium usage · Step 4 in progress · Stable</div></div><div style="font-size:12px;color:var(--gray-400)">Renews July 3</div><div><span class="chip auto">On track</span></div><div><button class="btn" style="font-size:11px;padding:5px 10px" onclick="renewalBrief('Bloom Aesthetics','60','medium')"><i class="ti ti-file-text"></i> Prep brief</button></div></div>
+    <div class="renewal-row"><div class="day-pill good">90<span>days</span></div><div><div class="qrow-name">Peak Performance Gym</div><div class="qrow-intent">High usage · 61 reviews · Upsell potential</div></div><div style="font-size:12px;color:var(--gray-400)">Renews Aug 15</div><div><span class="chip auto">Healthy</span></div><div><button class="btn" style="font-size:11px;padding:5px 10px" onclick="renewalBrief('Peak Performance Gym','90','high')"><i class="ti ti-file-text"></i> Prep brief</button></div></div>
+  </div>
+  <div class="sec">Renewal prep brief</div>
+  <div class="draft-card">
+    <div class="draft-head"><div><div class="dh-title" id="renewalBriefTitle">Select an account above to generate a renewal prep brief</div><div class="dh-meta" id="renewalBriefMeta">One-click brief generated by the agent</div></div></div>
+    <div class="draft-editor"><textarea class="draft-ta" id="renewalBriefText" style="min-height:160px" placeholder="Click Prep Brief on any account above."></textarea></div>
+    <div class="draft-actions"><button class="btn primary" onclick="generateRenewalEmail()"><i class="ti ti-sparkles"></i> Draft renewal email</button><div class="btn-spacer"></div><button class="btn sfbtn" onclick="markSent()"><i class="ti ti-send"></i> Send via Salesforce</button></div>
+  </div>
+</div>
+
+<!-- ══ OBJECTION HANDLER ═════════════════════════════════ -->
+<div class="view" id="view-objection">
+  <div class="ph"><div class="ph-left"><h1>Objection Handler</h1><p>Client Objection Analysis · Response Strategy · Ready-to-Send Draft</p></div></div>
+  <div class="two-col">
+    <div>
+      <div class="tool-card">
+        <div class="tool-head"><div><div class="tool-head-title">Client objection</div><div class="tool-head-sub">What did the client say?</div></div></div>
+        <div class="tool-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+            <div class="field-group"><div class="field-label">Client name</div><input class="field-input" id="objClient" placeholder="e.g. David"/></div>
+            <div class="field-group"><div class="field-label">Objection type</div>
+              <select class="type-select" id="objType">
+                <option value="price">Too expensive</option>
+                <option value="cancel">Thinking about canceling</option>
+                <option value="competitor">Considering a competitor</option>
+                <option value="noresults">Not seeing results</option>
+                <option value="toobusy">Too busy to engage</option>
+                <option value="novalue">Does not see the value</option>
+                <option value="technical">Frustrated with a technical issue</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group" style="margin-bottom:10px"><div class="field-label">Account wins · reviews, leads, time saved</div><input class="field-input" id="objWins" placeholder="e.g. 62 reviews, 34 leads last month, saves 6 hrs/week"/></div>
+          <div class="field-group"><div class="field-label">What the client said</div><textarea class="draft-ta" id="objStatement" style="min-height:80px" placeholder="e.g. I just don't think Thryv is worth what I'm paying..."></textarea></div>
+        </div>
+        <div class="tool-footer"><button class="btn primary" onclick="handleObjection()"><i class="ti ti-shield-check"></i> Generate response</button></div>
+      </div>
+    </div>
+    <div>
+      <div class="tool-card" style="height:calc(100% - 0px)">
+        <div class="tool-head"><div><div class="tool-head-title" id="objResponseTitle">Response strategy and draft reply</div><div class="tool-head-sub">Grounded in Thryv product knowledge</div></div></div>
+        <div class="tool-body"><textarea class="draft-ta" id="objResponse" style="min-height:300px" placeholder="Fill in the objection details and hit Generate to get a strategy and ready-to-send reply."></textarea></div>
+        <div class="tool-footer"><button class="btn" onclick="handleObjection()"><i class="ti ti-refresh"></i> Regenerate</button><div class="btn-spacer"></div><button class="btn success" onclick="copyField('objResponse')"><i class="ti ti-copy"></i> Copy reply</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PRE-CALL PREP ═════════════════════════════════════ -->
+<div class="view" id="view-callprep">
+  <div class="ph"><div class="ph-left"><h1>Pre-Call Prep</h1><p>One-Click Call Prep · Talking Points · Anticipated Objections</p></div></div>
+  <div class="tool-card">
+    <div class="tool-head"><div><div class="tool-head-title">Call details</div></div></div>
+    <div class="tool-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px">
+        <div class="field-group"><div class="field-label">Client name</div><input class="field-input" id="prepClient" placeholder="e.g. Marcus"/></div>
+        <div class="field-group"><div class="field-label">Call type</div>
+          <select class="type-select" id="prepType">
+            <option value="checkin">Scheduled check-in</option>
+            <option value="renewal">Renewal conversation</option>
+            <option value="qbr">QBR / EBR</option>
+            <option value="atrisk">At-risk intervention</option>
+            <option value="onboarding">Onboarding call</option>
+            <option value="upsell">Upsell conversation</option>
+            <option value="escalation">Escalation or complaint</option>
+          </select>
+        </div>
+        <div class="field-group"><div class="field-label">Cadence step</div>
+          <select class="type-select" id="prepStep">
+            <option value="none">Not cadence related</option>
+            <option value="3">Step 3 · 15-min check-in</option>
+            <option value="4">Step 4 · Value + opportunity</option>
+            <option value="7">Step 7 · Retention / renewal</option>
+            <option value="8">Step 8 · Celebration video</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-group"><div class="field-label">Account context</div><textarea class="draft-ta" id="prepContext" style="min-height:60px" placeholder="e.g. Client has 62 reviews, moderate usage, mentioned interest in CRM feature. Renewal in 45 days."></textarea></div>
+    </div>
+    <div class="tool-footer"><button class="btn primary" onclick="generateCallPrep()"><i class="ti ti-sparkles"></i> Generate prep card</button></div>
+  </div>
+  <div class="tool-card">
+    <div class="tool-head"><div><div class="tool-head-title" id="prepCardTitle">Prep card</div><div class="tool-head-sub">Opening questions · Anticipated objections · Recommended outcome</div></div></div>
+    <div class="tool-body"><textarea class="draft-ta" id="prepCardText" style="min-height:240px" placeholder="Fill in the call details above and hit Generate prep card."></textarea></div>
+    <div class="tool-footer"><button class="btn" onclick="generateCallPrep()"><i class="ti ti-refresh"></i> Regenerate</button><div class="btn-spacer"></div><button class="btn success" onclick="copyField('prepCardText')"><i class="ti ti-copy"></i> Copy</button></div>
+  </div>
+</div>
+
+<!-- ══ POST-CALL FOLLOW-UP ═══════════════════════════════ -->
+<div class="view" id="view-followup">
+  <div class="ph"><div class="ph-left"><h1>Post-Call Follow-Up</h1><p>Call Notes In · Professional Follow-Up Email Out</p></div></div>
+  <div class="tool-card">
+    <div class="tool-head"><div><div class="tool-head-title">Call notes</div><div class="tool-head-sub">Bullet points are fine, the agent handles the rest</div></div></div>
+    <div class="tool-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+        <div class="field-group"><div class="field-label">Client name</div><input class="field-input" id="fuClient" placeholder="e.g. Lisa"/></div>
+        <div class="field-group"><div class="field-label">Call date</div><input class="field-input" id="fuDate" placeholder="e.g. today, May 21"/></div>
+      </div>
+      <div class="field-group"><div class="field-label">What was discussed</div><textarea class="draft-ta" id="fuNotes" style="min-height:100px" placeholder="e.g.&#10;- Reviewed her review count, now at 74&#10;- She asked about automating follow-up messages&#10;- Agreed to try the automation feature this week&#10;- Next call in 30 days"></textarea></div>
+    </div>
+    <div class="tool-footer"><button class="btn primary" onclick="generateFollowUp()"><i class="ti ti-sparkles"></i> Generate follow-up email</button></div>
+  </div>
+  <div class="tool-card">
+    <div class="tool-head"><div><div class="tool-head-title" id="fuEmailTitle">Follow-up email</div><div class="tool-head-sub">Summarizes the call · confirms commitments · sets the next step</div></div></div>
+    <div class="tool-body"><textarea class="draft-ta" id="fuEmailText" style="min-height:220px" placeholder="Add your call notes above and hit Generate."></textarea></div>
+    <div class="tool-footer"><button class="btn" onclick="generateFollowUp()"><i class="ti ti-refresh"></i> Regenerate</button><div class="btn-spacer"></div><button class="btn success" onclick="copyField('fuEmailText')"><i class="ti ti-copy"></i> Copy</button><button class="btn sfbtn" onclick="markSent()"><i class="ti ti-send"></i> Send via Salesforce</button></div>
+  </div>
+</div>
+
+<!-- ══ SMS DRAFT ═════════════════════════════════════════ -->
+<div class="view" id="view-sms">
+  <div class="ph"><div class="ph-left"><h1>SMS Draft</h1><p>Short-Form Outreach · Cadence Steps 6 and 8 · Any Client Touchpoint</p></div></div>
+  <div class="tool-card">
+    <div class="tool-head"><div><div class="tool-head-title">Message details</div><div class="tool-head-sub">Under 160 characters · casual · personal</div></div></div>
+    <div class="tool-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:0">
+        <div class="field-group"><div class="field-label">Client name</div><input class="field-input" id="smsClient" placeholder="e.g. Mike"/></div>
+        <div class="field-group"><div class="field-label">Message purpose</div>
+          <select class="type-select" id="smsPurpose">
+            <option value="step6">Step 6 · Highlight + scheduler</option>
+            <option value="step8">Step 8 · Anniversary celebration</option>
+            <option value="checkin">Quick check-in</option>
+            <option value="reminder">Reminder to take action</option>
+            <option value="congrats">Congratulations</option>
+            <option value="followup">Post-call follow-up</option>
+            <option value="atrisk">Re-engagement</option>
+          </select>
+        </div>
+        <div class="field-group"><div class="field-label">Key detail</div><input class="field-input" id="smsDetail" placeholder="e.g. 88 reviews, 1-year anniversary"/></div>
+      </div>
+    </div>
+    <div class="tool-footer"><button class="btn primary" onclick="generateSMS()"><i class="ti ti-sparkles"></i> Generate SMS</button></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start">
+    <div class="tool-card">
+      <div class="tool-head">
+        <div><div class="tool-head-title" id="smsDraftTitle">SMS draft</div></div>
+        <span class="char-counter char-ok" id="smsCharCount">0 / 160</span>
+      </div>
+      <div class="tool-body"><textarea class="draft-ta" id="smsDraftText" style="min-height:80px;font-size:14px" placeholder="Your SMS draft will appear here." oninput="updateSMSCount()"></textarea></div>
+      <div class="tool-footer" style="font-size:11px;color:var(--gray-400)">Scheduler link auto-included for Step 6 drafts<div class="btn-spacer"></div><button class="btn" onclick="generateSMS()"><i class="ti ti-refresh"></i> Regenerate</button><button class="btn success" onclick="copyField('smsDraftText')"><i class="ti ti-copy"></i> Copy</button></div>
+    </div>
+    <div class="sms-preview-wrap">
+      <div class="sms-preview-label">iMessage preview</div>
+      <div class="sms-bubble" id="smsPreview">Your message will preview here.</div>
+      <div class="sms-count" id="smsPreviewCount">0 characters</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ KNOWLEDGE BASE ════════════════════════════════════ -->
+<div class="view" id="view-kb">
+  <div class="ph"><div class="ph-left"><h1>Knowledge Base</h1><p>Thryv Product Knowledge · Feature Guides · Learn.Thryv Resources</p></div></div>
+  <div class="kb-grid">
+    <div class="kb-card" onclick="kbQuickAsk('How does Thryv Reporting Center work and what insights does it provide?')">
+      <div class="kb-card-icon"><i class="ti ti-chart-bar"></i></div>
+      <div class="kb-card-name">Reporting Center</div>
+      <div class="kb-card-desc">Business analytics · Performance dashboards · Data insights</div>
+      <div class="kb-card-cta">Ask the agent <i class="ti ti-arrow-right" style="font-size:12px"></i></div>
+    </div>
+    <div class="kb-card" onclick="kbQuickAsk('What are the key features of Thryv Business Center and how should a client get started?')">
+      <div class="kb-card-icon"><i class="ti ti-building-store"></i></div>
+      <div class="kb-card-name">Business Center</div>
+      <div class="kb-card-desc">CRM · Scheduling · Invoices · Payments · Marketing automation</div>
+      <div class="kb-card-cta">Ask the agent <i class="ti ti-arrow-right" style="font-size:12px"></i></div>
+    </div>
+    <div class="kb-card" onclick="kbQuickAsk('What is the Thryv Marketplace and what integrations are available?')">
+      <div class="kb-card-icon"><i class="ti ti-apps"></i></div>
+      <div class="kb-card-name">Marketplace</div>
+      <div class="kb-card-desc">Third-party integrations · Add-ons · Connected apps</div>
+      <div class="kb-card-cta">Ask the agent <i class="ti ti-arrow-right" style="font-size:12px"></i></div>
+    </div>
+    <div class="kb-card" onclick="kbQuickAsk('How does Thryv automated reviews work and how does a client set it up?')">
+      <div class="kb-card-icon"><i class="ti ti-star"></i></div>
+      <div class="kb-card-name">Automated Reviews</div>
+      <div class="kb-card-desc">Auto-request · Response tools · Google integration</div>
+      <div class="kb-card-cta">Ask the agent <i class="ti ti-arrow-right" style="font-size:12px"></i></div>
+    </div>
+    <div class="kb-card" onclick="kbQuickAsk('How does ThryvPay work and what are the steps to set up payment processing?')">
+      <div class="kb-card-icon"><i class="ti ti-credit-card"></i></div>
+      <div class="kb-card-name">ThryvPay</div>
+      <div class="kb-card-desc">Payment processing · Invoicing · 2.6% + $0.30 per transaction</div>
+      <div class="kb-card-cta">Ask the agent <i class="ti ti-arrow-right" style="font-size:12px"></i></div>
+    </div>
+    <div class="kb-card" onclick="kbQuickAsk('What is Thryv Workforce Center and how does it help manage a team?')">
+      <div class="kb-card-icon"><i class="ti ti-users"></i></div>
+      <div class="kb-card-name">Workforce Center</div>
+      <div class="kb-card-desc">Team management · Staff scheduling · HR tools</div>
+      <div class="kb-card-cta">Ask the agent <i class="ti ti-arrow-right" style="font-size:12px"></i></div>
+    </div>
+  </div>
+  <div class="sec">Ask the knowledge base</div>
+  <div class="chat-card">
+    <div class="chat-msgs" id="kbChat" style="min-height:120px;max-height:280px">
+      <div class="msg"><div class="av ai">AI</div><div class="bubble">Ask me anything about Thryv's products, features, or how to guide a client through a specific setup. I can point you to the right Learn.Thryv resource for any topic.</div></div>
+    </div>
+    <div class="chat-in"><input class="chat-input" id="kbChatInput" placeholder="e.g. How do I help a client set up automated review requests?" onkeydown="if(event.key==='Enter')kbChatSend()"/><button class="chat-send" onclick="kbChatSend()"><i class="ti ti-arrow-up"></i></button></div>
+    <div class="chat-status"><div class="sf-dot" style="background:var(--green)"></div><span>Knowledge base active · Thryv product library loaded · learn.thryv.com</span></div>
+  </div>
+</div>
+
+</div><!-- end shell -->
+
+<script>
+
+const CADENCE = [
+  { step:1, name:"Highlight email", intent:"Reinforce wins with usage stats", type:"auto", account:"Johnson's Plumbing", dueIn:"Today", instructions:"Pull a usage stat, lead count, reviews, or automation result. Generate email with screenshots of highlights." },
+  { step:2, name:"Content reminder", intent:"Learn.Thryv adoption resource drop", type:"auto", account:"Main Street Dental", dueIn:"Today", instructions:"Increase self-sufficiency. Send a product video, link to a Learn.Thryv article, or an activity to increase usage." },
+  { step:3, name:"15-min check-in", intent:"Relationship continuity + scheduler link", type:"manual", account:"Rivera Tax Group", dueIn:"Tomorrow", instructions:"Send a scheduler link for a quick 15-minute connect." },
+  { step:4, name:"Value email + opportunity", intent:"Expansion readiness, upsell signal", type:"manual", account:"Bloom Aesthetics", dueIn:"In 2 days", instructions:"Use data and usage to show opportunity in usage expansion or upsell. Send a video overview and a scheduler link if interested in learning more." },
+  { step:5, name:"Feature discovery drop", intent:"Increase platform depth without overwhelming", type:"auto", account:"Peak Performance Gym", dueIn:"In 3 days", instructions:"Send one feature only. Never bundle multiple features in a single step." },
+  { step:6, name:"Highlight email (2)", intent:"Wins + scheduler link", type:"auto", account:"Cedar Ridge HVAC", dueIn:"In 5 days", instructions:"Pull a usage stat, lead count, reviews, or automation result. Include a scheduler link this time." },
+  { step:7, name:"Retention / renewal value", intent:"Anchor ROI before renewal conversation", type:"manual", account:"Lakeside Dentistry", dueIn:"In 1 week", instructions:"Send towards end of year 1 to anchor on ROI before pricing conversations. Ensure account is in good standing." },
+  { step:8, name:"Celebration video", intent:"1-year anniversary touchpoint", type:"manual", account:"Torres Law Firm", dueIn:"In 1 week", instructions:"Send a personalized video via text or email. Celebrate the business milestone at the 1-year mark." },
+];
+
+const TEMPLATES = {
+  1: `Subject: Look what your business has accomplished\n\nHi [CLIENT NAME],\n\nWow, just reviewing your account and wanted to say great job! Can't wait to see the continued progress and growth your business is making!\n\n[Insert screenshot or usage highlight here]\n\nKeep up the great work!\n\n[SIGNATURE]`,
+  2: `Subject: Resources to support your work on [Focus Area]\n\nHi [CLIENT NAME],\n\nI wanted to share a few quick resources to support the work you're currently doing around [Current Focus Area].\n\nSince you're focused on strengthening this area, these videos will help you optimize what you've already set up and ensure you're getting the most impact:\n\n🔗 Learn.Thryv Video 1\n🔗 Learn.Thryv Video 2\n\nYou can also find additional tutorials and walkthroughs anytime at Learn.Thryv.com.\n\nAnd as always, if you need anything or would like to review this together, I'm here to help.\n\nTalk soon,\n[SIGNATURE]`,
+  3: `Subject: I was thinking about your business today!\n\nHi [CLIENT NAME],\n\nI just wanted to check in to make sure you have everything that you need! If you have any questions or concerns, use the link below to schedule a quick 15-minute check-in with me. Have an awesome day!\n\n[Scheduler Link]\n\n[SIGNATURE]`,
+  4: `Subject: One idea for your next growth step (optional)\n\nHi [CLIENT NAME],\n\nBased on what's already working for you, a lot of businesses at your stage eventually explore [feature/tool] to increase [outcome].\n\nIf you're interested in learning more, schedule a quick 15-minute chat and I can answer your questions!\n\n[Scheduler Link]\n\n[SIGNATURE]`,
+  5: `Subject: One tool you might like (2-min setup)\n\nHi [CLIENT NAME],\n\nThis one feature helps a lot of businesses like yours [benefit]. Totally optional, just wanted you to have it in your toolbox.\n\n[Feature overview or link]\n\n[SIGNATURE]`,
+  6: `Subject: Look what your business has accomplished\n\nHi [CLIENT NAME],\n\nWow, just reviewing your account and wanted to say great job! Can't wait to see the continued progress and growth your business is making!\n\n[Insert screenshot or usage highlight here]\n\nIf you have any questions or would like to connect, grab time on my calendar below:\n\n[Scheduler Link]\n\nKeep up the great work!\n\n[SIGNATURE]`,
+  7: `Subject: Celebrating Your Wins This Year\n\nHi [CLIENT NAME],\n\nBefore we even talk about anything renewal-related, I wanted you to see everything your platform supported this year:\n\n✅ [Win or milestone]\n✅ [Growth moment]\n✅ [Efficiency or time saved]\n\nAppreciate you trusting us with your business.\n\n[SIGNATURE]`,
+  8: `Subject: Celebrating Your Anniversary with Thryv!\n\nHi [CLIENT NAME],\n\nCan you believe it's already been a year? What a milestone!\n\nI recorded a quick video to celebrate another amazing year and say thank you for your partnership.\n\n[Video Link]\n\nWe're excited to continue supporting you in the year ahead.\n\n[SIGNATURE]`,
+};
+
+let selected = null;
+let sfConnected = false;
+let chatHistory = [];
+let healthHistory = [];
+
+const CSM_PROFILES = {
+  joseph: { name: 'Joseph Carmona', title: 'Client Success Manager', phone: '(937) 297-2513', scheduler: 'https://emp.thryv.com/site/thryvsupport/online-scheduling?staff=2gnbwdhlvnlnbgmk', schedulerLabel: 'Click here to schedule time with me' },
+  sarah:  { name: 'Sarah Swanson',  title: 'Client Success Manager', phone: '(972) 453-3449', scheduler: 'https://emp.thryv.com/site/thryvsupport/online-scheduling?staff=omrew9irpxxxv5ys', schedulerLabel: 'Click here to schedule time with me' },
+};
+
+let profile = CSM_PROFILES.joseph; // default to Joseph on load
+
+function buildSig() {
+  if (!profile.name) return 'Your Client Success Manager\nThryv';
+  let s = profile.name;
+  if (profile.title) s += '\n' + profile.title;
+  if (profile.phone) s += '\n' + profile.phone;
+  return s;
+}
+
+function getSchedulerLink() {
+  // Returns clean label for email drafts - CSM pastes into email and hyperlinks the text
+  return 'Book time on my calendar';
+}
+
+function getSchedulerLinkPlain() {
+  // Returns raw URL for SMS and technical use
+  return profile.scheduler || '[Scheduler Link]';
+}
+
+function getSchedulerLinkFull() {
+  // Returns label + URL together for reference
+  if (!profile.scheduler) return '[Book time on my calendar]';
+  return `Book time on my calendar → ${profile.scheduler}`;
+}
+
+function showModal() {
+  document.getElementById('profileModal').classList.add('open');
+  // Mark active card
+  document.querySelectorAll('.profile-card').forEach(c => c.classList.remove('active'));
+  const activeKey = profile === CSM_PROFILES.joseph ? 'joseph' : 'sarah';
+  document.getElementById('card-' + activeKey).classList.add('active');
+  document.getElementById('sigPreviewModal').textContent = buildSig();
+}
+
+function hideModal() {
+  document.getElementById('profileModal').classList.remove('open');
+}
+
+// Close modal on overlay click
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('profileModal').addEventListener('click', function(e) {
+    if (e.target === this) hideModal();
+  });
+});
+
+function selectCSM(key) {
+  profile = CSM_PROFILES[key];
+
+  // Update modal card selection
+  document.querySelectorAll('.profile-card').forEach(c => c.classList.remove('active'));
+  const card = document.getElementById('card-' + key);
+  if (card) card.classList.add('active');
+
+  // Also handle old dark-version card class if present
+  document.querySelectorAll('.csm-select-card').forEach(c => c.classList.remove('active'));
+  const oldCard = document.getElementById('card-' + key);
+  if (oldCard) oldCard.classList.add('active');
+
+  const sig = buildSig();
+  const initials = profile.name.split(' ').map(n => n[0]).join('');
+
+  // Update topbar switcher
+  const nameEl = document.getElementById('topCsmName') || document.getElementById('csmNameTop');
+  if (nameEl) nameEl.textContent = profile.name;
+  const avatarEl = document.getElementById('csmAvatar');
+  if (avatarEl) avatarEl.textContent = initials;
+
+  // Update modal sig preview
+  const sigModal = document.getElementById('sigPreviewModal');
+  if (sigModal) sigModal.textContent = sig;
+
+  // Update sidebar elements if present
+  const sigBox = document.getElementById('sigBox');
+  if (sigBox) sigBox.textContent = sig;
+  const scName = document.getElementById('scName');
+  if (scName) scName.textContent = profile.name;
+  const scTitle = document.getElementById('scTitle');
+  if (scTitle) scTitle.textContent = profile.title;
+  const scPhone = document.getElementById('scPhone');
+  if (scPhone) scPhone.textContent = profile.phone;
+
+  // Refresh draft if one is loaded
+  if (selected !== null) {
+    document.getElementById('draftText').value = TEMPLATES[CADENCE[selected].step]
+      .replace('[SIGNATURE]', sig)
+      .replace(/\[Scheduler Link\]/g, getSchedulerLink());
+  }
+
+  hideModal();
+  appendChat('a', `Profile switched to ${profile.name}. All drafts will now use:\n\n${sig}`);
+}
+
+function initProfile() {
+  profile = CSM_PROFILES.joseph;
+  const sig = buildSig();
+  const nameEl = document.getElementById('topCsmName') || document.getElementById('csmNameTop');
+  if (nameEl) nameEl.textContent = profile.name;
+  const avatarEl = document.getElementById('csmAvatar');
+  if (avatarEl) avatarEl.textContent = 'JC';
+  const sigModal = document.getElementById('sigPreviewModal');
+  if (sigModal) sigModal.textContent = sig;
+  document.getElementById('card-joseph')?.classList.add('active');
+}
+
+let selectedVA = 'none';
+
+const VALUE_ADDS = {
+  tip: {
+    1: "Tip: Responding to your reviews inside Thryv is one of the fastest ways to build trust with future customers. Even a short reply like 'Thank you so much, we loved working with you!' goes a long way.",
+    2: "Tip: After watching the resource, try applying just one thing from it this week. Small, consistent actions inside the platform compound quickly over time.",
+    3: "Tip: When we connect, come with one thing that is working well and one thing you wish were easier. That helps us make the most of our 15 minutes together.",
+    4: "Tip: Businesses that use automated follow-up sequences inside Thryv typically see a 30% improvement in lead response time. That alone can be the difference between winning and losing a job.",
+    5: "Tip: The best way to get value from a new feature is to try it once with a real customer this week. Even one use will show you whether it fits your workflow.",
+    6: "Tip: Sharing your wins on social media while the momentum is fresh helps attract the exact type of client you want more of. Thryv's social tools can help you post in minutes.",
+    7: "Tip: When evaluating the value of any software, look at time saved per week multiplied by your hourly rate. Most Thryv clients find the platform pays for itself within the first 60 days.",
+    8: "Tip: As you head into year two, the biggest growth lever is usually the feature you have been meaning to try but haven't yet. Let's make that a priority together.",
+  },
+  challenge: {
+    1: "Challenge: You have built great momentum. Before our next touchpoint, see if you can add 10 more reviews to your profile. Your customers love you, they just need a nudge to say it.",
+    2: "Challenge: Watch one of the resources this week and apply one thing from it before our next check-in. Small actions build big results.",
+    3: "Challenge: Between now and our call, jot down the one part of your day that feels the most manual or time-consuming. We will tackle it together.",
+    4: "Challenge: Identify one area of your business where you are still doing something manually that Thryv could automate. Bring it to our next conversation and we will map it out.",
+    5: "Challenge: Try the feature once this week with a real customer and let me know how it goes. One real test is worth more than ten demos.",
+    6: "Challenge: Let's set a goal together. By the time I follow up next, aim to hit [specific metric, e.g. 50 new leads, 25 reviews, 10 automated messages sent]. You have the tools to get there.",
+    7: "Challenge: Before renewal, pull up your Thryv dashboard and identify the one metric you are most proud of from this year. That number tells your business story better than anything else.",
+    8: "Challenge: Set one business goal for year two that Thryv will help you hit. Share it with me and I will help you build a plan around it.",
+  },
+  nextstep: {
+    1: "Next step: Log into your Thryv dashboard this week and screenshot your top stat. Share it on your business's social page, your customers love seeing proof of your progress.",
+    2: "Next step: Click through one of the resources linked above and complete the suggested action at the end. It takes less than 10 minutes and will immediately improve how you are using the platform.",
+    3: "Next step: Use the scheduler link above to grab 15 minutes with me. Come ready to share one win and one challenge, I will bring ideas for both.",
+    4: "Next step: Use the scheduler link above to book a quick call. I will walk you through exactly how this feature works for businesses like yours and what results to realistically expect.",
+    5: "Next step: Set up the feature today using the link above. If you run into anything, reply to this email and I will walk you through it in real time.",
+    6: "Next step: Use the scheduler link above to grab time with me. I want to show you something specific in your account that I think you will find valuable.",
+    7: "Next step: Let's connect before your renewal date to review your results together and make sure your plan still fits where your business is headed. Use the link above to grab time.",
+    8: "Next step: Let's set up a year-two kickoff call. I want to make sure we go into this next chapter with a clear plan built around your goals. Use the scheduler link above to book time.",
+  },
+  roi: {
+    1: "ROI insight: Businesses with 50 or more reviews on their profile receive on average 3 times more profile views than those with fewer than 10. The work you are putting in is compounding every day.",
+    2: "ROI insight: Clients who complete platform training in their first 90 days are 60% more likely to renew at the end of year one. Investing 20 minutes now pays off significantly down the road.",
+    3: "ROI insight: Studies show that customers who feel personally connected to their service provider are 5 times more likely to refer others. A quick check-in like this one is part of what builds that loyalty.",
+    4: "ROI insight: Small businesses that automate their follow-up process close leads at nearly twice the rate of those relying on manual outreach. That is what this next step is designed to unlock for you.",
+    5: "ROI insight: Businesses that use three or more Thryv features actively see an average retention rate 40% higher than those using only one. Depth of use is one of the strongest predictors of long-term growth.",
+    6: "ROI insight: Consistent engagement with clients, even one touchpoint per month, reduces churn by an average of 25% compared to businesses that only reach out at renewal time.",
+    7: "ROI insight: When you factor in time saved on scheduling, follow-up, and payment collection, most Thryv clients recover 5 to 8 hours per week. At your billing rate, that adds up to real dollars.",
+    8: "ROI insight: Clients who stay with Thryv through year two generate on average 40% more in tracked revenue through the platform than in year one. The compound effect of consistent use is significant.",
+  },
+};
+
+function selectVA(type) {
+  selectedVA = type;
+  document.querySelectorAll('.va-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('va-' + type).classList.add('active');
+}
+
+function getValueAddContent(stepNum) {
+  if (selectedVA === 'none') return null;
+  return VALUE_ADDS[selectedVA]?.[stepNum] || null;
+}
+
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.tnav').forEach(n => n.classList.remove('active'));
+  const view = document.getElementById('view-' + id);
+  if (view) view.classList.add('active');
+  const nav = document.getElementById('nav-' + id);
+  if (nav) nav.classList.add('active');
+}
+
+function renderQueue() {
+  document.getElementById('queueList').innerHTML = CADENCE.map((r, i) => {
+    const requiresApproval = (sendMode === 'review') ? true : (r.type === 'manual');
+    const chipType = r.type === 'sent' ? 'sent' : requiresApproval ? 'manual' : 'auto';
+    const chipLabel = r.type === 'sent' ? 'Sent' : requiresApproval ? 'Needs Approval' : 'Auto-Send';
+    return `
+    <div class="qrow${selected === i ? ' sel' : ''}" onclick="selectRow(${i})">
+      <div class="step-circle">${r.step}</div>
+      <div>
+        <div class="qrow-name">${r.name}</div>
+        <div class="qrow-intent">${r.intent}</div>
+      </div>
+      <div class="qrow-account">${r.account}</div>
+      <div class="qrow-due">${r.dueIn}</div>
+      <div><span class="chip ${chipType}">${chipLabel}</span></div>
+    </div>`;
+  }).join('');
+}
+
+function selectRow(i) {
+  selected = i;
+  renderQueue();
+  const r = CADENCE[i];
+  document.getElementById('draftTitle').textContent = `Step ${r.step}: ${r.name}, ${r.account}`;
+  const modeAware = (sendMode === 'review') ? 'Requires CSM approval (Review Mode)' : r.type === 'auto' ? 'Auto-send eligible' : 'Requires CSM approval';
+  document.getElementById('draftMeta').textContent = `${modeAware} · Due: ${r.dueIn} · 45-day interval`;
+  const badge = document.getElementById('stepTypeBadge');
+  const modeChipType = (sendMode === 'review') ? 'manual' : r.type;
+  const modeChipLabel = (sendMode === 'review') ? 'Needs Approval' : r.type === 'auto' ? 'Auto-Send' : 'Needs Approval';
+  badge.className = `chip ${modeChipType}`;
+  badge.textContent = modeChipLabel;
+  document.getElementById('instText').textContent = r.instructions;
+  document.getElementById('stepInstructions').style.display = 'block';
+  // Show scheduler bar for steps 3, 4, 6
+  const bar = document.getElementById('schedulerBar');
+  const href = document.getElementById('schedulerHref');
+  if (bar && href) {
+    if ([3, 4, 6].includes(r.step)) {
+      bar.style.display = 'flex';
+      href.href = getSchedulerLinkPlain();
+      href.textContent = 'Click here to open scheduling link';
+    } else {
+      bar.style.display = 'none';
+    }
+  }
+  hideGenerating('draftText');
+  document.getElementById('draftText').value = TEMPLATES[r.step]
+    .replace('[SIGNATURE]', buildSig())
+    .replace(/\[Scheduler Link\]/g, getSchedulerLink());
+}
+
+function loadRaw() {
+  if (selected === null) { appendChat('a', 'Select a step from the queue first.'); return; }
+  document.getElementById('draftText').value = TEMPLATES[CADENCE[selected].step]
+    .replace('[SIGNATURE]', buildSig())
+    .replace(/\[Scheduler Link\]/g, getSchedulerLink());
+}
+
+async function generateDraft() {
+  if (selected === null) { appendChat('a', 'Please select a step from the queue first.'); return; }
+  const r = CADENCE[selected];
+  const client = document.getElementById('clientName').value.trim() || r.account;
+  const detail = document.getElementById('clientDetail').value.trim() || '';
+  const sig = buildSig();
+  const vaContent = getValueAddContent(r.step);
+  const vaTypeLabels = { tip: 'a practical tip', challenge: 'a challenge for the client', nextstep: 'a clear next step for the client', roi: 'an ROI insight' };
+  showGenerating('draftText', 'Generating personalized draft...');
+
+  const sys = `You are a professional AI agent supporting a Customer Success Manager at Thryv, a small business software platform. Personalize the provided email template using the client and account details given. Replace all placeholder text naturally. Keep the tone warm, professional, and human, write like a senior CSM who knows this client. Do not add AI-sounding language, corporate filler, or unnecessary exclamation points beyond what is already in the template. The signature block is provided, place it exactly as given at the close of the email on its own line. Output only the final email with no explanation or preamble.
+
+Writing standards, follow these exactly in every response:
+- Never use em dashes (—) under any circumstances. Use a comma, period, or rewrite the sentence instead.
+- Never use phrases that signal AI authorship: "I hope this email finds you well", "I wanted to reach out", "please do not hesitate", "as per our conversation", "going forward", "moving forward", "in terms of", "leverage", "synergy", "touch base", "circle back", "at the end of the day", "it is worth noting", "it is important to note", "I trust this helps", "feel free to", "do not hesitate to reach out".
+- Never open an email with "I" as the first word.
+- Never use hollow filler openers like "Great question!", "Absolutely!", "Certainly!", "Of course!", "Sure thing!".
+- Write like a confident, experienced human professional. Short sentences. Active voice. Specific over generic.
+- Every sentence should earn its place. If it does not add information or move the reader forward, cut it.
+- Vary sentence length to create natural rhythm. Mix short punchy sentences with slightly longer ones.
+- When writing emails: get to the point in the first two sentences. The subject line should be specific, not clever.`;
+
+  const vaInstruction = vaContent
+    ? `\n- Value add to include (${vaTypeLabels[selectedVA]}): Weave the following naturally into the email body before the closing line. Do not label it or call it out as a tip or stat, just work it into the flow of the email as a natural value-adding sentence or two: "${vaContent}"`
+    : '';
+
+  const prompt = `Personalize this email for:\n- Client name: ${client}\n- Key detail / usage stat / feature: ${detail || 'use a general placeholder where appropriate'}\n- Cadence step: ${r.name}\n- Intent: ${r.intent}\n- CSM instructions for this step: ${r.instructions}\n- Scheduler link (use exactly as provided wherever [Scheduler Link] appears): ${getSchedulerLink()}${vaInstruction}\n\nSignature to use exactly:\n${sig}\n\nTemplate:\n\n${TEMPLATES[r.step].replace('[SIGNATURE]', '[PLACE SIGNATURE HERE EXACTLY AS PROVIDED]').replace(/\[Scheduler Link\]/g, '[PLACE SCHEDULER LINK HERE EXACTLY AS PROVIDED]')}`;
+
+  callClaude(prompt, sys, 'draftText', null);
+}
+
+async function generateAdhoc() {
+  const client = document.getElementById('adhocClient').value.trim() || 'the client';
+  const type = document.getElementById('adhocType').value;
+  const context = document.getElementById('adhocContext').value.trim() || '';
+  const sig = buildSig();
+  showGenerating('adhocText', 'Generating draft...');
+
+  const typeLabels = { checkin: 'general check-in', followup: 'follow-up on an open item', upsell: 'upsell or expansion conversation', atrisk: 'at-risk account outreach', renewal: 'renewal conversation', congratulations: 'account win or milestone celebration' };
+  const sys = `ADHOC_EMAIL_TYPE:${type} -- You are a professional AI agent supporting a Customer Success Manager at Thryv, a small business software platform. Draft a clean, professional, warm email. Sound like a senior CSM who knows this client. Include a subject line. Place the signature exactly as provided at the close.
+
+Writing standards, follow these exactly in every response:
+- Never use em dashes (—) under any circumstances. Use a comma, period, or rewrite the sentence instead.
+- Never use phrases that signal AI authorship: "I hope this email finds you well", "I wanted to reach out", "please do not hesitate", "as per our conversation", "going forward", "moving forward", "in terms of", "leverage", "synergy", "touch base", "circle back", "at the end of the day", "it is worth noting", "it is important to note", "I trust this helps", "feel free to", "do not hesitate to reach out".
+- Never open an email with "I" as the first word.
+- Never use hollow filler openers like "Great question!", "Absolutely!", "Certainly!", "Of course!", "Sure thing!".
+- Write like a confident, experienced human professional. Short sentences. Active voice. Specific over generic.
+- Every sentence should earn its place. If it does not add information or move the reader forward, cut it.
+- Vary sentence length to create natural rhythm. Mix short punchy sentences with slightly longer ones.
+- When writing emails: get to the point in the first two sentences. The subject line should be specific, not clever.`;
+  const prompt = `ADHOC_EMAIL_TYPE:${type}\nDraft a ${typeLabels[type]} email for:\n- Client: ${client}\n- Context: ${context || 'none provided'}\n- Signature:\n${sig}\n\nOutput only the email, no preamble.`;
+
+  callClaude(prompt, sys, 'adhocText', null);
+}
+
+function approveDraft() {
+  if (selected === null) return;
+  const r = CADENCE[selected];
+  appendChat('a', `Step ${r.step} draft for ${r.account} approved and queued for send.`);
+  const p = document.getElementById('mPending');
+  p.textContent = Math.max(0, parseInt(p.textContent) - 1);
+}
+
+function markSent() {
+  if (selected === null) return;
+  const r = CADENCE[selected];
+  if (!sfConnected) { appendChat('a', 'Salesforce is not connected. Use the "Connect Salesforce" button in the top bar to enable direct sends and CER activity logging.'); return; }
+  CADENCE[selected].type = 'sent';
+  renderQueue();
+  appendChat('a', `Step ${r.step} email for ${r.account} sent and activity logged to the CER record in Salesforce.`);
+  document.getElementById('mSent').textContent = parseInt(document.getElementById('mSent').textContent) + 1;
+}
+
+function toggleSF() {
+  sfConnected = !sfConnected;
+  setSFConnected(sfConnected);
+  appendChat('a', sfConnected ? 'Salesforce connected. Account data is now available and email activity will log to the CER record on each send.' : 'Salesforce disconnected. Drafts can still be generated but sends will require manual action in Conquer.');
+}
+
+function appendChat(role, text, box) {
+  const b = document.getElementById(box || 'chatBox');
+  const d = document.createElement('div');
+  d.className = `msg${role === 'u' ? ' user' : ''}`;
+  d.innerHTML = `<div class="avatar ${role === 'u' ? 'user' : 'ai'}">${role === 'u' ? 'You' : 'AI'}</div><div class="bubble">${text.replace(/\n/g, '<br>')}</div>`;
+  b.appendChild(d); b.scrollTop = b.scrollHeight;
+}
+
+function showTyping(box) {
+  const b = document.getElementById(box || 'chatBox');
+  const d = document.createElement('div');
+  d.id = 'typing_' + (box || 'chatBox'); d.className = 'msg';
+  d.innerHTML = `<div class="avatar ai">AI</div><div class="bubble"><div class="typing-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>`;
+  b.appendChild(d); b.scrollTop = b.scrollHeight;
+}
+
+async function chatSend() {
+  const inp = document.getElementById('chatInput');
+  const txt = inp.value.trim(); if (!txt) return;
+  inp.value = '';
+  appendChat('u', txt);
+  chatHistory.push({ role: 'user', content: txt });
+  showTyping();
+  const sys = `You are a Digital CSM AI Agent for Thryv. You support a Customer Success Manager managing an 8-step email cadence with 45-day intervals: 1. Highlight Email, 2. Content Reminder, 3. 15-Min Check-In, 4. Value Email + Opportunity, 5. Feature Discovery Drop, 6. Highlight Email (2), 7. Retention/Renewal Value, 8. Celebration Video. You also handle ad hoc email drafting, account health summaries, and Salesforce/Conquer integration questions. The CSM's name is ${profile.name || 'not yet set'}. Be concise, professional, and direct.
+
+Writing standards, follow these exactly in every response:
+- Never use em dashes (—) under any circumstances. Use a comma, period, or rewrite the sentence instead.
+- Never use phrases that signal AI authorship: "I hope this email finds you well", "I wanted to reach out", "please do not hesitate", "as per our conversation", "going forward", "moving forward", "in terms of", "leverage", "synergy", "touch base", "circle back", "at the end of the day", "it is worth noting", "it is important to note", "I trust this helps", "feel free to", "do not hesitate to reach out".
+- Never open an email with "I" as the first word.
+- Never use hollow filler openers like "Great question!", "Absolutely!", "Certainly!", "Of course!", "Sure thing!".
+- Write like a confident, experienced human professional. Short sentences. Active voice. Specific over generic.
+- Every sentence should earn its place. If it does not add information or move the reader forward, cut it.
+- Vary sentence length to create natural rhythm. Mix short punchy sentences with slightly longer ones.
+- When writing emails: get to the point in the first two sentences. The subject line should be specific, not clever.`;
+    const demoReply = getDemoResponse(txt, sys);
+    chatHistory.push({ role: 'assistant', content: demoReply });
+    setTimeout(() => {
+      document.getElementById('typing_chatBox')?.remove();
+      appendChat('a', demoReply);
+    }, 900);
+}
+
+async function healthChatSend() {
+  const inp = document.getElementById('healthChatInput');
+  const txt = inp.value.trim(); if (!txt) return;
+  inp.value = '';
+  appendChat('u', txt, 'healthChat');
+  healthHistory.push({ role: 'user', content: txt });
+  showTyping('healthChat');
+  const sys = `HEALTH_CHAT -- You are a Digital CSM AI Agent for Thryv. You are looking at an account health dashboard showing 3 at-risk accounts: Johnson's Plumbing (Step 1, 12 days overdue), Rivera Tax Group (Step 3, 7 days overdue), Torres Law Firm (Step 8, 4 days overdue). Help the CSM prioritize outreach, understand the risk, and draft action plans. Be concise and professional.`;
+    const demoReply = getDemoResponse(txt, sys);
+    healthHistory.push({ role: 'assistant', content: demoReply });
+    setTimeout(() => {
+      document.getElementById('typing_healthChat')?.remove();
+      appendChat('a', demoReply, 'healthChat');
+    }, 900);
+}
+
+// ── KNOWLEDGE BASE ──────────────────────────────────────
+const KB_SYSTEM = `You are a Thryv product knowledge expert supporting a Customer Success Manager. You have deep knowledge of all Thryv products and features:
+
+THRYV REPORTING CENTER: A business analytics and performance dashboard platform. Features include real-time reporting on leads, revenue, appointments, and team activity. Provides visibility into what is working across the business so owners can make data-driven decisions.
+
+THRYV BUSINESS CENTER: All-in-one business operations platform. Features include: CRM with contact management, interaction history, and automatic data enrichment from public sources; Scheduling with online booking, automated reminders, and calendar management to reduce no-shows; Estimates and Invoices with professional templates; ThryvPay payment processing at 2.60% + $0.30 per transaction; Marketing automation for email and SMS campaigns; Automated review requests sent after every job with Google integration; Social media management with up to 12 posts per month; Online listings management across 40+ directories; Secure client portal where customers can view invoices, book appointments, make payments, and share documents; Pipeline management to track leads; File storage up to 20GB. Plans start at approximately $199/month with a 6-month initial commitment and a one-time $250 onboarding fee.
+
+THRYV MARKETPLACE: Third-party integrations and add-ons that connect to the Thryv platform including tools for payments, communication, and business management.
+
+THRYV WORKFORCE CENTER: Team management and workforce tools. Features include staff scheduling, HR management, team performance tracking, and tools to manage employees and contractors in one place.
+
+THRYV MARKETING CENTER: Dedicated marketing tools including website builder, SEO management, search engine marketing, online listings, social media management, and real-time analytics.
+
+LEARN.THRYV.COM: The official Thryv learning portal at https://learn.thryv.com/hc/en-us. Contains step-by-step video tutorials, how-to articles, learning modules, and a user community. Key categories: Thryv Reporting Center, Thryv Business Center, Thryv Marketplace, Thryv Workforce Center. Requires Thryv login for full access.
+
+When answering questions: give clear, specific step-by-step guidance where applicable. Always reference the relevant Learn.Thryv URL when pointing to a resource. Keep answers concise and actionable. Sound like a knowledgeable senior CSM, not a help desk script.
+
+Writing standards, follow these exactly in every response:
+- Never use em dashes (—) under any circumstances. Use a comma, period, or rewrite the sentence instead.
+- Never use phrases that signal AI authorship: "I hope this email finds you well", "I wanted to reach out", "please do not hesitate", "as per our conversation", "going forward", "moving forward", "in terms of", "leverage", "synergy", "touch base", "circle back", "at the end of the day", "it is worth noting", "it is important to note", "I trust this helps", "feel free to", "do not hesitate to reach out".
+- Never open an email with "I" as the first word.
+- Never use hollow filler openers like "Great question!", "Absolutely!", "Certainly!", "Of course!", "Sure thing!".
+- Write like a confident, experienced human professional. Short sentences. Active voice. Specific over generic.
+- Every sentence should earn its place. If it does not add information or move the reader forward, cut it.
+- Vary sentence length to create natural rhythm. Mix short punchy sentences with slightly longer ones.
+- When writing emails: get to the point in the first two sentences. The subject line should be specific, not clever.`;
+
+let kbHistory = [];
+
+async function kbChatSend() {
+  const inp = document.getElementById('kbChatInput');
+  const txt = inp.value.trim(); if (!txt) return;
+  inp.value = '';
+  appendChat('u', txt, 'kbChat');
+  kbHistory.push({ role: 'user', content: txt });
+  showTyping('kbChat');
+    const demoReply = getDemoResponse('KB_QUESTION: ' + txt, KB_SYSTEM);
+    kbHistory.push({ role: 'assistant', content: demoReply });
+    setTimeout(() => {
+      document.getElementById('typing_kbChat')?.remove();
+      appendChat('a', demoReply, 'kbChat');
+    }, 900);
+}
+
+function kbQuickAsk(question) {
+  document.getElementById('kbChatInput').value = question;
+  appendChat('u', question, 'kbChat');
+  kbHistory.push({ role: 'user', content: question });
+  showTyping('kbChat');
+  const demoReply = getDemoResponse('KB_QUESTION: ' + question, KB_SYSTEM);
+  kbHistory.push({ role: 'assistant', content: demoReply });
+  setTimeout(() => {
+    document.getElementById('typing_kbChat')?.remove();
+    appendChat('a', demoReply, 'kbChat');
+    document.getElementById('kbChatInput').value = '';
+  }, 900);
+}
+
+// ── OBJECTION HANDLER ────────────────────────────────────
+const OBJ_SYSTEM = `You are a senior Customer Success Manager at Thryv, a small business software platform. A CSM has come to you with a client objection and needs your help. Your job is to provide three things in a clear structure:
+
+1. WHAT IS REALLY BEING SAID: A one to two sentence read on the underlying concern behind the objection. What is the client actually worried about?
+
+2. RESPONSE STRATEGY: Two to three specific talking points the CSM should use in their reply. Ground these in Thryv's actual value: time saved (up to 20 hours/week), review automation, centralized inbox, payment processing, scheduling, CRM, and ROI. Be specific, not generic.
+
+3. DRAFT REPLY: A ready-to-send email reply the CSM can use with minimal edits. Professional, warm, and human. No corporate filler. No em dashes. Include the CSM signature placeholder [SIGNATURE] at the close.
+
+Format your response with these three headers exactly: "What is really being said:", "Response strategy:", "Draft reply:", keep the overall response tight and actionable.
+
+Writing standards, follow these exactly in every response:
+- Never use em dashes (—) under any circumstances. Use a comma, period, or rewrite the sentence instead.
+- Never use phrases that signal AI authorship: "I hope this email finds you well", "I wanted to reach out", "please do not hesitate", "as per our conversation", "going forward", "moving forward", "in terms of", "leverage", "synergy", "touch base", "circle back", "at the end of the day", "it is worth noting", "it is important to note", "I trust this helps", "feel free to", "do not hesitate to reach out".
+- Never open an email with "I" as the first word.
+- Never use hollow filler openers like "Great question!", "Absolutely!", "Certainly!", "Of course!", "Sure thing!".
+- Write like a confident, experienced human professional. Short sentences. Active voice. Specific over generic.
+- Every sentence should earn its place. If it does not add information or move the reader forward, cut it.
+- Vary sentence length to create natural rhythm. Mix short punchy sentences with slightly longer ones.
+- When writing emails: get to the point in the first two sentences. The subject line should be specific, not clever.`;
+
+async function handleObjection() {
+  const client = document.getElementById('objClient').value.trim() || 'the client';
+  const type = document.getElementById('objType').value;
+  const statement = document.getElementById('objStatement').value.trim();
+  const wins = document.getElementById('objWins').value.trim();
+  if (!statement) { document.getElementById('objResponse').value = 'Please paste what the client said before generating a response.'; return; }
+  const sig = buildSig();
+  showGenerating('objResponse', 'Analyzing objection and building response strategy...');
+  document.getElementById('objResponseTitle').textContent = `Response strategy for ${client}`;
+
+  const typeContext = {
+    price: 'pricing concern or too expensive',
+    cancel: 'thinking about canceling',
+    competitor: 'considering a competitor',
+    noresults: 'not seeing results from the platform',
+    toobusy: 'too busy to engage with the platform',
+    novalue: 'does not see the value',
+    technical: 'frustrated with a technical issue'
+  };
+
+  const prompt = `Client name: ${client}\nObjection type: ${typeContext[type]}\nAccount wins to reference: ${wins || 'not provided'}\nWhat the client said: "${statement}"\nCSM signature: ${sig}\n\nGenerate the response strategy and draft reply.`;
+    setTimeout(() => {
+      hideGenerating('objResponse'); document.getElementById('objResponse').value = getDemoResponse(prompt, OBJ_SYSTEM).replace('[SIGNATURE]', sig);
+    }, 1000);
+}
+
+function copyObjResponse() {
+  const txt = document.getElementById('objResponse').value;
+  if (!txt) return;
+  navigator.clipboard.writeText(txt).then(() => appendChat('a', 'Response copied to clipboard.', 'chatBox'));
+}
+
+// ── RENEWAL ALERTS ───────────────────────────────────────
+let currentRenewalAccount = null;
+
+async function renewalBrief(account, days, engagement) {
+  currentRenewalAccount = { account, days, engagement };
+  document.getElementById('renewalBriefTitle').textContent = `${account} · Renews in ${days} days`;
+  document.getElementById('renewalBriefMeta').textContent = `${engagement === 'high' ? 'High engagement' : engagement === 'medium' ? 'Medium engagement' : 'Low engagement, at risk'} · AI-generated prep brief`;
+  showGenerating('renewalBriefText', 'Generating renewal prep brief...');
+
+  const engagementContext = {
+    high: 'high product usage, strong review count, healthy cadence completion, good candidate for upsell conversation',
+    medium: 'moderate usage, some cadence steps completed, stable account with growth potential',
+    low: 'low engagement, behind on cadence steps, at-risk account that needs immediate attention before renewal'
+  };
+
+  const sys = `You are a senior Customer Success strategist at Thryv. Generate a concise renewal prep brief for a CSM. Structure it with these four sections: "Account snapshot:", "Renewal risk level:", "Recommended talking points:", and "Suggested next action:". Keep it tight, specific, and actionable. No corporate filler.
+
+Writing standards, follow these exactly in every response:
+- Never use em dashes (—) under any circumstances. Use a comma, period, or rewrite the sentence instead.
+- Never use phrases that signal AI authorship: "I hope this email finds you well", "I wanted to reach out", "please do not hesitate", "as per our conversation", "going forward", "moving forward", "in terms of", "leverage", "synergy", "touch base", "circle back", "at the end of the day", "it is worth noting", "it is important to note", "I trust this helps", "feel free to", "do not hesitate to reach out".
+- Never open an email with "I" as the first word.
+- Never use hollow filler openers like "Great question!", "Absolutely!", "Certainly!", "Of course!", "Sure thing!".
+- Write like a confident, experienced human professional. Short sentences. Active voice. Specific over generic.
+- Every sentence should earn its place. If it does not add information or move the reader forward, cut it.
+- Vary sentence length to create natural rhythm. Mix short punchy sentences with slightly longer ones.
+- When writing emails: get to the point in the first two sentences. The subject line should be specific, not clever.`;
+  const prompt = `Account: ${account}\nDays until renewal: ${days}\nEngagement profile: ${engagementContext[engagement]}\nCSM: ${profile.name}\n\nGenerate the renewal prep brief.`;
+    setTimeout(() => {
+      hideGenerating('renewalBriefText'); document.getElementById('renewalBriefText').value = getDemoResponse(prompt, 'renewal prep brief');
+    }, 1000);
+}
+
+async function generateRenewalEmail() {
+  if (!currentRenewalAccount) { document.getElementById('renewalBriefText').value = 'Select an account above to generate a renewal prep brief first.'; return; }
+  const { account, days, engagement } = currentRenewalAccount;
+  const sig = buildSig();
+  document.getElementById('renewalBriefText').value = 'Drafting renewal email...';
+
+  const sys = `You are a professional Customer Success Manager at Thryv. Draft a warm, human, professional renewal outreach email. No corporate filler. Include a subject line. Close with the provided signature exactly as given.
+
+Writing standards, follow these exactly in every response:
+- Never use em dashes (—) under any circumstances. Use a comma, period, or rewrite the sentence instead.
+- Never use phrases that signal AI authorship: "I hope this email finds you well", "I wanted to reach out", "please do not hesitate", "as per our conversation", "going forward", "moving forward", "in terms of", "leverage", "synergy", "touch base", "circle back", "at the end of the day", "it is worth noting", "it is important to note", "I trust this helps", "feel free to", "do not hesitate to reach out".
+- Never open an email with "I" as the first word.
+- Never use hollow filler openers like "Great question!", "Absolutely!", "Certainly!", "Of course!", "Sure thing!".
+- Write like a confident, experienced human professional. Short sentences. Active voice. Specific over generic.
+- Every sentence should earn its place. If it does not add information or move the reader forward, cut it.
+- Vary sentence length to create natural rhythm. Mix short punchy sentences with slightly longer ones.
+- When writing emails: get to the point in the first two sentences. The subject line should be specific, not clever.`;
+  const prompt = `RENEWAL_EMAIL_DRAFT\nDraft a renewal email for:\n- Account: ${account}\n- Days until renewal: ${days}\n- Engagement: ${engagement === 'high' ? 'strong usage and results' : engagement === 'medium' ? 'moderate engagement' : 'low engagement, needs re-engagement'}\n- Signature: ${sig}\n- Scheduler: ${getSchedulerLink()}\n\nOutput only the email.`;
+    setTimeout(() => {
+      hideGenerating('renewalBriefText'); document.getElementById('renewalBriefText').value = getDemoResponse(prompt, 'RENEWAL_EMAIL_DRAFT');
+    }, 1000);
+}
+
+// ── PRE-CALL PREP ─────────────────────────────────────────
+async function generateCallPrep() {
+  const client = document.getElementById('prepClient').value.trim() || 'the client';
+  const type = document.getElementById('prepType').value;
+  const stepVal = document.getElementById('prepStep').value;
+  const context = document.getElementById('prepContext').value.trim() || '';
+  document.getElementById('prepCardTitle').textContent = `Prep card · ${client}`;
+  showGenerating('prepCardText', 'Building your pre-call prep card...');
+
+  const typeLabels = { checkin:'scheduled check-in', renewal:'renewal conversation', qbr:'QBR or EBR', atrisk:'at-risk intervention', onboarding:'onboarding call', upsell:'upsell conversation', escalation:'escalation or complaint call' };
+  const stepLabels = { none:'not cadence related', 1:'Step 1 Highlight Email', 2:'Step 2 Content Reminder', 3:'Step 3 15-Min Check-In', 4:'Step 4 Value and Opportunity', 5:'Step 5 Feature Discovery', 6:'Step 6 Highlight Email 2', 7:'Step 7 Retention and Renewal Value', 8:'Step 8 Celebration Video' };
+
+  const sys = `You are a senior Customer Success strategist at Thryv. Generate a tight, practical pre-call prep card for a CSM. Use these four sections exactly:
+
+"Opening questions:", 3 specific questions to start the call that feel natural, not scripted. Designed to surface the client's current state and open a productive conversation.
+
+"Anticipated objections:", 2 to 3 objections the CSM might face on this specific call type, with a one-sentence handle for each.
+
+"Talking points:", 3 specific value points to weave into the conversation grounded in Thryv's actual product value: time savings, review automation, centralized inbox, scheduling, payments, CRM.
+
+"Recommended outcome:", One clear sentence defining what a successful call looks like. What should the CSM walk away with?
+
+Keep it punchy and scannable. No filler.
+
+Writing standards, follow these exactly in every response:
+- Never use em dashes (—) under any circumstances. Use a comma, period, or rewrite the sentence instead.
+- Never use phrases that signal AI authorship: "I hope this email finds you well", "I wanted to reach out", "please do not hesitate", "as per our conversation", "going forward", "moving forward", "in terms of", "leverage", "synergy", "touch base", "circle back", "at the end of the day", "it is worth noting", "it is important to note", "I trust this helps", "feel free to", "do not hesitate to reach out".
+- Never open an email with "I" as the first word.
+- Never use hollow filler openers like "Great question!", "Absolutely!", "Certainly!", "Of course!", "Sure thing!".
+- Write like a confident, experienced human professional. Short sentences. Active voice. Specific over generic.
+- Every sentence should earn its place. If it does not add information or move the reader forward, cut it.
+- Vary sentence length to create natural rhythm. Mix short punchy sentences with slightly longer ones.
+- When writing emails: get to the point in the first two sentences. The subject line should be specific, not clever.`;
+
+  const prompt = `Client: ${client}\nCall type: ${typeLabels[type]}\nCadence context: ${stepLabels[stepVal] || 'none'}\nAccount notes: ${context || 'none provided'}\nCSM: ${profile.name}\n\nGenerate the prep card.`;
+    setTimeout(() => {
+      hideGenerating('prepCardText'); document.getElementById('prepCardText').value = getDemoResponse(prompt, 'pre-call prep card');
+    }, 1000);
+}
+
+// ── POST-CALL FOLLOW-UP ───────────────────────────────────
+async function generateFollowUp() {
+  const client = document.getElementById('fuClient').value.trim() || 'the client';
+  const date = document.getElementById('fuDate').value.trim() || 'today';
+  const notes = document.getElementById('fuNotes').value.trim();
+  if (!notes) { document.getElementById('fuEmailText').value = 'Please add your call notes before generating the follow-up.'; return; }
+  const sig = buildSig();
+  document.getElementById('fuEmailTitle').textContent = `Follow-up · ${client}`;
+  showGenerating('fuEmailText', 'Drafting follow-up email...');
+
+  const sys = `You are a professional Customer Success Manager at Thryv. Turn raw call notes into a clean, warm, professional follow-up email. The email should: open by thanking the client for their time, summarize the key points discussed in plain language, confirm any commitments or next steps agreed on the call, and close with one clear action. Do not invent anything not in the notes. Include a subject line. Place the CSM signature exactly as provided at the close. Output only the email.
+
+Writing standards, follow these exactly in every response:
+- Never use em dashes (—) under any circumstances. Use a comma, period, or rewrite the sentence instead.
+- Never use phrases that signal AI authorship: "I hope this email finds you well", "I wanted to reach out", "please do not hesitate", "as per our conversation", "going forward", "moving forward", "in terms of", "leverage", "synergy", "touch base", "circle back", "at the end of the day", "it is worth noting", "it is important to note", "I trust this helps", "feel free to", "do not hesitate to reach out".
+- Never open an email with "I" as the first word.
+- Never use hollow filler openers like "Great question!", "Absolutely!", "Certainly!", "Of course!", "Sure thing!".
+- Write like a confident, experienced human professional. Short sentences. Active voice. Specific over generic.
+- Every sentence should earn its place. If it does not add information or move the reader forward, cut it.
+- Vary sentence length to create natural rhythm. Mix short punchy sentences with slightly longer ones.
+- When writing emails: get to the point in the first two sentences. The subject line should be specific, not clever.`;
+
+  const prompt = `Client: ${client}\nCall date: ${date}\nCall notes:\n${notes}\n\nSignature:\n${sig}`;
+    setTimeout(() => {
+      hideGenerating('fuEmailText'); document.getElementById('fuEmailText').value = getDemoResponse(prompt, 'follow-up call notes ' + sig);
+    }, 1000);
+}
+
+// ── SMS DRAFT ─────────────────────────────────────────────
+async function generateSMS() {
+  const client = document.getElementById('smsClient').value.trim() || 'the client';
+  const purpose = document.getElementById('smsPurpose').value;
+  const detail = document.getElementById('smsDetail').value.trim() || '';
+  document.getElementById('smsDraftTitle').textContent = `SMS · ${client}`;
+  showGenerating('smsDraftText', 'Drafting SMS...');
+  document.getElementById('smsPreview').textContent = 'Generating...';
+
+  const purposeLabels = { step6:'cadence step 6 highlight and scheduler link', step8:'cadence step 8 one-year anniversary celebration', checkin:'quick friendly check-in', reminder:'reminder to take a specific action', congrats:'congratulations on a milestone', followup:'brief post-call follow-up', atrisk:'gentle re-engagement for a client who has gone quiet' };
+  const includeScheduler = (purpose === 'step6') ? `\nScheduler link to include: ${getSchedulerLink()}` : '';
+
+  const sys = `You are a Customer Success Manager at Thryv drafting a text message to a client. Write a single SMS that is warm, casual, and personal. It must be under 160 characters including spaces. Sound like a real person texting, not a business sending a campaign. Do not include a subject line. Output only the SMS text, nothing else.
+
+Writing standards, follow these exactly in every response:
+- Never use em dashes (—) under any circumstances. Use a comma, period, or rewrite the sentence instead.
+- Never use phrases that signal AI authorship: "I hope this email finds you well", "I wanted to reach out", "please do not hesitate", "as per our conversation", "going forward", "moving forward", "in terms of", "leverage", "synergy", "touch base", "circle back", "at the end of the day", "it is worth noting", "it is important to note", "I trust this helps", "feel free to", "do not hesitate to reach out".
+- Never open an email with "I" as the first word.
+- Never use hollow filler openers like "Great question!", "Absolutely!", "Certainly!", "Of course!", "Sure thing!".
+- Write like a confident, experienced human professional. Short sentences. Active voice. Specific over generic.
+- Every sentence should earn its place. If it does not add information or move the reader forward, cut it.
+- Vary sentence length to create natural rhythm. Mix short punchy sentences with slightly longer ones.
+- When writing emails: get to the point in the first two sentences. The subject line should be specific, not clever.`;
+
+  const prompt = `Client name: ${client}\nPurpose: ${purposeLabels[purpose]}\nKey detail: ${detail || 'none'}${includeScheduler}\nCSM name: ${profile.name.split(' ')[0]}`;
+    setTimeout(() => {
+      hideGenerating('smsDraftText'); const smsDemo = getDemoResponse(prompt, 'SMS text message');
+      document.getElementById('smsDraftText').value = smsDemo;
+      document.getElementById('smsPreview').textContent = smsDemo;
+      updateSMSCount();
+    }, 800);
+}
+
+function updateSMSCount() {
+  const txt = document.getElementById('smsDraftText').value;
+  const count = txt.length;
+  const counter = document.getElementById('smsCharCount');
+  counter.textContent = `${count} / 160`;
+  counter.style.color = count > 160 ? 'var(--red)' : count > 130 ? 'var(--amber)' : 'var(--text3)';
+  document.getElementById('smsPreview').textContent = txt || 'Your message will preview here.';
+  document.getElementById('smsPreviewCount').textContent = `${count} characters`;
+}
+
+function copyField(id) {
+  const txt = document.getElementById(id).value;
+  if (!txt) return;
+  navigator.clipboard.writeText(txt).then(() => {
+    appendChat('a', 'Copied to clipboard.', 'chatBox');
+  });
+}
+
+
+// ── DEMO MODE: Routes all AI calls through sendPrompt ────
+// When API key is added, this function is replaced by direct fetch calls
+const PENDING_CALLBACKS = {};
+let cbCounter = 0;
+
+function callClaude(prompt, sys, targetId, callback) {
+  const id = ++cbCounter;
+  PENDING_CALLBACKS[id] = { targetId, callback };
+  // Route through getDemoResponse in demo mode
+  setTimeout(() => {
+    const result = getDemoResponse(prompt, sys);
+    if (targetId) {
+      hideGenerating(targetId);
+      document.getElementById(targetId).value = result;
+    }
+    if (callback) callback(result);
+  }, 900);
+}
+
+function getDemoResponse(prompt, sys) {
+  // Parse dynamic values from the prompt
+  const clientMatch = prompt.match(/Client name: ([^\n]+)/);
+  const client = clientMatch ? clientMatch[1].trim() : '[Client]';
+
+  const detailMatch = prompt.match(/Key detail[^:]*: ([^\n]+)/);
+  const detail = detailMatch ? detailMatch[1].trim() : null;
+
+  const stepMatch = prompt.match(/Cadence step: ([^\n]+)/);
+  const step = stepMatch ? stepMatch[1].trim() : null;
+
+  // Pull the actual scheduler link from the prompt
+  const schedulerMatch = prompt.match(/Scheduler link[^:]*: ([^\n]+)/);
+  const schedulerLink = schedulerMatch ? schedulerMatch[1].trim() : getSchedulerLink();
+
+  const csmName = profile ? profile.name : 'Joseph Carmona';
+  const csmTitle = profile ? profile.title : 'Client Success Manager';
+  const csmPhone = profile ? profile.phone : '(937) 297-2513';
+  const sig = `${csmName}\n${csmTitle}\n${csmPhone}`;
+
+  const detailLine = detail && detail !== 'use a general placeholder where appropriate' && detail.trim() !== ''
+    ? detail.trim()
+    : null;
+
+  // KNOWLEDGE BASE — check first so KB_QUESTION prefix always wins
+  if (prompt.includes('KB_QUESTION') || sys.includes('product knowledge expert')) {
+    const q = prompt.toLowerCase();
+    const isCommandCenter = q.includes('reporting center') || q.includes('reporting') || q.includes('analytics') || q.includes('dashboard') || q.includes('insights');
+    const isBusinessCenter = q.includes('business center') || (q.includes('key features') && q.includes('thryv')) || q.includes('crm') || q.includes('scheduling') || q.includes('get started');
+    const isReviews = q.includes('review') || q.includes('reputation');
+    const isThryvPay = q.includes('thryvpay') || q.includes('payment processing') || q.includes('set up payment');
+    const isHub = q.includes('workforce center') || q.includes('workforce') || q.includes('staff scheduling') || q.includes('team management') || q.includes('hr');
+    const isMarketplace = q.includes('marketplace') || q.includes('integration') || q.includes('add-on');
+    const isComparison = (q.includes('difference') || q.includes('vs') || q.includes('versus') || q.includes('compare')) && q.includes('command') && q.includes('business');
+    const isSetup = q.includes('set up') || q.includes('setup') || q.includes('how do i') || q.includes('how to') || q.includes('steps') || q.includes('walk') || q.includes('guide');
+
+    if (isComparison) {
+      return `Reporting Center and Business Center serve different purposes and work together.\n\nThryv Reporting Center is the analytics layer. It gives business owners and managers a clear view of how the business is performing across leads, revenue, appointments, and team activity. The focus is visibility and data-driven decision making.\n\nThryv Business Center is the operations layer. It handles the day-to-day work: CRM, scheduling, invoices, payments, marketing automation, and review requests.\n\nThe simplest way to explain it: Reporting Center shows you how the business is doing. Business Center is where the work gets done.\n\nFor more detail, point clients to learn.thryv.com/hc/en-us and search for whichever product they want to explore.`;
+    }
+    if (isCommandCenter) {
+      return `Thryv Reporting Center gives business owners and managers real-time visibility into how their business is performing.\n\nWhat it includes:\n\nPerformance dashboards: A centralized view of key business metrics including leads captured, revenue collected, appointments booked, and team activity. Updated in real time so owners always have a current picture.\n\nLead tracking: See where leads are coming from, how many are converting, and where opportunities are being lost in the pipeline.\n\nRevenue reporting: Track invoices sent, payments collected, and outstanding balances in one view without pulling data from multiple places.\n\nAppointment analytics: Monitor booking volume, no-show rates, and staff utilization to identify scheduling patterns and opportunities.\n\nTeam activity reporting: See what each team member is working on, how they are performing, and where coaching or support is needed.\n\nHow to walk a client through setup:\n1. Log into Thryv and navigate to Reporting Center\n2. Review the default dashboard to see what is already being tracked\n3. Identify the two or three metrics most important to their business goals\n4. Set up a regular cadence for reviewing the dashboard, weekly is a good starting point\n\nFor step-by-step walkthroughs, direct clients to learn.thryv.com/hc/en-us and search "Reporting Center."`;
+    }
+    if (isBusinessCenter) {
+      return `Thryv Business Center is the all-in-one operations platform. Here is what it includes:\n\nCRM: Contact management with full interaction history, automated data enrichment, and pipeline tracking for leads.\n\nOnline scheduling: Clients book directly from the business website or listing. Automated reminders reduce no-shows.\n\nEstimates and invoices: Professional digital templates clients can accept and pay online.\n\nThryvPay: Built-in payment processing at 2.6% plus $0.30 per transaction.\n\nMarketing automation: Email and SMS campaigns with templates, segmentation, and performance tracking.\n\nAutomated review requests: Sent after every completed job with Google Business Profile integration.\n\nOnline listings: Manages the business's presence across 40+ directories from one place.\n\nSecure client portal: Customers can view invoices, book appointments, make payments, and share documents.\n\nGetting started: Walk the client through CRM setup first, then scheduling, then payments. Those three together cover the core workflow. For guided setup videos, direct them to learn.thryv.com/hc/en-us and search by feature name.`;
+    }
+    if (isReviews && isSetup) {
+      return `Here is how to walk a client through setting up automated review requests:\n\n1. Log into Thryv and go to the Marketing section\n2. Select Reviews from the left menu\n3. Under Review Requests, toggle on automatic sending\n4. Customize the request message with the client's business name and a personal call to action. Personalized requests get significantly higher response rates than the default template\n5. Set the trigger: after a completed appointment, paid invoice, or closed job\n6. Connect their Google Business Profile if not already linked. This directs customers to Google, where reviews have the most impact on local search\n7. Send a test request to themselves first so they see exactly what the client experience looks like\n\nFor a full walkthrough, direct clients to learn.thryv.com/hc/en-us and search "automated reviews."`;
+    }
+    if (isReviews) {
+      return `Thryv's automated review feature lives inside Business Center under the Marketing section.\n\nIt automatically sends a review request after a completed appointment, paid invoice, or closed job via email or text. Requests are fully customizable.\n\nConnecting Google Business Profile is the most important setup step. It ensures review requests point customers to the client's Google listing, which has the highest impact on local search visibility.\n\nKey stat worth sharing: businesses that actively request reviews see 3 times more profile views than those that do not. That translates directly into more inbound leads.\n\nFor setup guidance, direct clients to learn.thryv.com/hc/en-us and search "automated reviews."`;
+    }
+    if (isThryvPay) {
+      return `ThryvPay is Thryv's built-in payment processing solution inside Business Center.\n\nWhat it covers:\n\nOnline invoicing with professional templates clients can customize with their logo and business details.\n\nPayment collection via credit card, debit card, and ACH bank transfer at 2.6% plus $0.30 per transaction for card payments.\n\nAutomated payment reminders so clients do not have to chase outstanding invoices manually.\n\nA secure client portal where customers can view invoices, make payments, and see their payment history.\n\nSetup steps:\n1. Go to Business Center and open the Payments section\n2. Complete merchant account setup with the business's banking information\n3. Create a test invoice and send it to verify the client experience\n4. Enable automated payment reminders under invoice settings\n\nFor a walkthrough, direct clients to learn.thryv.com/hc/en-us and search "ThryvPay."`;
+    }
+    if (isHub) {
+      return `Thryv Workforce Center is built for businesses that manage a team, whether that is employees, contractors, or a mix of both.\n\nWhat it includes:\n\nStaff scheduling: Create and manage team schedules, assign shifts, and handle schedule changes in one place. Staff can view their schedules and receive notifications when things change.\n\nHR management: Store employee information, track time off, manage onboarding documents, and keep HR records organized without a separate system.\n\nTeam performance tracking: Monitor individual and team performance so managers have a clear picture of who is excelling and where support is needed.\n\nContractor management: Manage freelancers and contractors alongside full-time staff with the same tools and visibility.\n\nThis is the right conversation to have with any client who mentions difficulty managing their team, inconsistent scheduling, or spending too much time on HR tasks.\n\nFor more detail, direct clients to learn.thryv.com/hc/en-us and search "Workforce Center."`;
+    }
+    if (isMarketplace) {
+      return `The Thryv Marketplace is where clients connect third-party tools and add-ons to the platform.\n\nIt includes integrations across payments, communication, scheduling, and business management. Clients can browse available integrations, connect the ones that fit their workflow, and manage all connected apps from one place.\n\nCommonly used integrations include QuickBooks for accounting, additional scheduling tools, and communication platforms.\n\nTo access: navigate to the Marketplace section from the main Thryv dashboard. Each integration has its own setup flow, most taking under 10 minutes.\n\nFor a current list, direct clients to learn.thryv.com/hc/en-us and search "Marketplace" or "integrations."`;
+    }
+    return `Here is how to walk a client through that in Thryv:\n\n1. Log into Thryv and navigate to the relevant section from the main menu\n2. Select the feature you want to configure\n3. Work through the on-screen setup steps. Most take under 5 minutes\n4. Test with one real client interaction before rolling it out broadly\n\nFor a step-by-step video walkthrough, direct the client to learn.thryv.com/hc/en-us and search for the feature by name. The learning modules section has guided courses for every core feature.`;
+  }
+
+  // EMAIL DRAFT
+  if (sys.includes('Personalize the provided email template')) {
+    const isStep3 = step && (step.includes('check-in') || step.includes('3'));
+    const isStep4 = step && (step.includes('Value') || step.includes('opportunity') || step.includes('4'));
+    const isStep6 = step && (step.includes('Highlight email (2)') || step.includes('6'));
+    const isStep7 = step && (step.includes('Retention') || step.includes('7'));
+    const isStep8 = step && (step.includes('Celebration') || step.includes('8'));
+
+    if (isStep7) {
+      return `Subject: A look at what you have built this year\n\nHi ${client},\n\nBefore we talk about anything renewal-related, take a look at what your platform supported this year.\n\n${detailLine}. That is real momentum, and it belongs to you.\n\nWe appreciate you trusting us with your business. Looking forward to building on this together.\n\n${sig}`;
+    }
+    if (isStep8) {
+      return `Subject: One year in, and look where you are\n\nHi ${client},\n\nA full year. That is worth celebrating.\n\nI put together a quick video to mark the milestone and say thank you for your partnership.\n\n[Video Link]\n\nHere is to year two.\n\n${sig}`;
+    }
+    if (isStep3) {
+      return `Subject: Checking in on you\n\nHi ${client},\n\nWanted to check in and make sure you have everything you need. If anything has come up or you want to connect for a few minutes, grab time on my calendar below.\n\n${schedulerLink}\n\n${sig}`;
+    }
+    if (isStep4) {
+      return `Subject: One thing worth considering for your business\n\nHi ${client},\n\n${detailLine ? `You are already seeing strong results with ${detailLine}.` : 'Based on how your business is growing,'} A lot of businesses at your stage start exploring automated follow-up to convert more leads into booked jobs faster.\n\nIf that sounds interesting, grab 15 minutes and I will walk you through how it works.\n\n${schedulerLink}\n\n${sig}`;
+    }
+    if (isStep6) {
+      return `Subject: Look what your business has accomplished\n\nHi ${client},\n\n${detailLine ? `Just pulled up your account and the numbers keep moving. ${detailLine} is worth celebrating.` : 'Just pulled up your account and the progress is real. Your business is building momentum and it shows.'}\n\nIf you want to connect and talk through what is next, grab time on my calendar.\n\n${schedulerLink}\n\n${sig}`;
+    }
+    // Default: Step 1, 2, 5
+    return `Subject: Look what your business has accomplished\n\nHi ${client},\n\n${detailLine ? `Just pulled up your account and the numbers are moving. ${detailLine} is a strong result and worth acknowledging.` : 'Just pulled up your account and wanted to say great job. The progress you are making is real and it deserves acknowledgment.'}\n\n${detailLine ? 'You are building real traction. Keep that going.' : 'Keep building on this momentum.'}\n\n${sig}`;
+  }
+
+  // AD HOC EMAIL DRAFTS
+  if (sys.includes('ADHOC_EMAIL_TYPE') || prompt.includes('ADHOC_EMAIL_TYPE')) {
+    const typeMatch = (sys + prompt).match(/ADHOC_EMAIL_TYPE:(\w+)/);
+    const adhocType = typeMatch ? typeMatch[1] : 'checkin';
+
+    // Parse client name from ad hoc prompt format "- Client: Name"
+    const adhocClientMatch = prompt.match(/- Client: ([^\n]+)/);
+    const adhocClient = adhocClientMatch ? adhocClientMatch[1].trim() : client;
+
+    const contextMatch = prompt.match(/- Context: ([^\n]+)/);
+    const ctx = contextMatch ? contextMatch[1].trim() : '';
+    const hasContext = ctx && ctx !== 'none provided';
+
+    if (adhocType === 'atrisk') {
+      return `Subject: Your account has some things worth a look\n\nHi ${adhocClient},\n\nJust pulled up your account and wanted to connect. It has been a little while since your last login and I want to make sure you have everything you need to get the most out of the platform.\n\nThere are a few things already set up in your account worth a quick review. Ten minutes together this week could make a real difference.\n\nGrab time on my calendar:\n${schedulerLink}\n\n${sig}`;
+    }
+    if (adhocType === 'checkin') {
+      return `Subject: A quick update on your account\n\nHi ${adhocClient},\n\n${hasContext ? `Following up on ${ctx}.` : 'Just pulling up your account and wanted to make sure everything is working the way it should.'}\n\nYour account is in a good place and I want to keep it that way. If anything has come up or you have questions, reply here or grab time on my calendar.\n\n${schedulerLink}\n\n${sig}`;
+    }
+    if (adhocType === 'followup') {
+      return `Subject: Next steps from our conversation\n\nHi ${adhocClient},\n\nFollowing up on ${hasContext ? ctx : 'our last conversation'}.\n\nWanted to confirm everything is moving in the right direction and nothing is still open on your end. If there is anything outstanding, reply here and I will handle it.\n\n${sig}`;
+    }
+    if (adhocType === 'upsell') {
+      return `Subject: Something that could move the needle for your business\n\nHi ${adhocClient},\n\nBased on how you are using Thryv, there is one area I think could create a meaningful lift for your business.\n\n${hasContext ? ctx : 'Automated lead follow-up'} is something businesses at your stage typically explore once the core platform is running well. The setup is straightforward and the results are measurable.\n\nGrab 15 minutes on my calendar and I will walk you through exactly what it looks like for a business like yours.\n\n${schedulerLink}\n\n${sig}`;
+    }
+    if (adhocType === 'renewal') {
+      return `Subject: Before your renewal, let's look at what you have built\n\nHi ${adhocClient},\n\nYour renewal is approaching and I want to connect before then.\n\nBefore we discuss anything going forward, I want to walk you through what your platform delivered this year${hasContext ? `, including ${ctx}` : ''}. The results tell a clear story and they are worth reviewing together.\n\nGrab time on my calendar here:\n${schedulerLink}\n\n${sig}`;
+    }
+    if (adhocType === 'congratulations') {
+      return `Subject: Look what your business just accomplished\n\nHi ${adhocClient},\n\n${hasContext ? ctx : 'Strong results on your account'} and it deserves acknowledgment.\n\nThis kind of progress reflects the consistency you have brought to your business. Genuinely exciting to see.\n\nKeep building on it.\n\n${sig}`;
+    }
+    return `Subject: A quick update on your account\n\nHi ${adhocClient},\n\n${hasContext ? ctx : 'Wanted to make sure everything is on track and working the way it should.'}\n\nReply here if anything comes up or grab time on my calendar.\n\n${schedulerLink}\n\n${sig}`;
+  }
+  if (sys.includes('objection')) {
+    const winsMatch = prompt.match(/Account wins to reference: ([^\n]+)/);
+    const wins = winsMatch && winsMatch[1] !== 'not provided' ? winsMatch[1].trim() : null;
+    const objClientMatch = prompt.match(/Client name: ([^\n]+)/);
+    const objClient = objClientMatch ? objClientMatch[1].trim() : client;
+    const typeMatch = prompt.match(/Objection type: ([^\n]+)/);
+    const objType = typeMatch ? typeMatch[1].trim() : 'value concern';
+
+    const winsLine = wins
+      ? `Before anything else, take a look at what your business has built with Thryv: ${wins}. Those numbers belong to you. That is your business performing better.`
+      : 'Before anything else, let me pull up your account and walk you through what has actually moved since you started.';
+
+    const strategyWins = wins
+      ? `• Lead with their own results. ${wins} is not a platform stat. That is their business performing better. Present it clearly and let it land before saying anything else.`
+      : `• Pull a specific win. Even a small result, 10 reviews or 20 leads, represents real business value. Ask them if they have seen their numbers lately.`;
+
+    return `What is really being said:\n${objType.includes('cancel') || objType.includes('value') ? 'The client has stopped connecting the platform to a business outcome. This is not a product problem. It is a visibility problem. They need to see their own results clearly before any other conversation is worth having.' : 'The client has not connected the monthly cost to a measurable result in their business. The real concern is value clarity, not the dollar amount.'}\n\nResponse strategy:\n${strategyWins}\n• Anchor on time saved. Thryv clients recover 5 to 8 hours per week through scheduling automation, follow-up, and payment collection. At their hourly rate, that number likely exceeds the subscription cost.\n• Reframe the alternative. Replacing Thryv means rebuilding with 3 to 4 separate tools, multiple logins, and no unified view of customer relationships. The hidden cost of switching is significant.\n\nDraft reply:\nSubject: Before you decide, let's look at what your business has built\n\nHi ${objClient},\n\nAppreciate you being direct. That is exactly the kind of conversation worth having.\n\n${winsLine}\n\nMost clients in this situation have not seen their results laid out clearly. Once they do, the conversation looks different. Let me pull up your account and walk through it together.\n\nGrab 15 minutes here:\n${schedulerLink}\n\n${sig}`;
+  }
+
+  // RENEWAL EMAIL DRAFT
+  if (sys.includes('RENEWAL_EMAIL_DRAFT') || prompt.includes('RENEWAL_EMAIL_DRAFT')) {
+    const accountMatch = prompt.match(/- Account: ([^\n]+)/);
+    const renewalAccount = accountMatch ? accountMatch[1].trim() : 'your account';
+    const daysMatch = prompt.match(/- Days until renewal: ([^\n]+)/);
+    const renewalDays = daysMatch ? daysMatch[1].trim() : '30';
+    const engMatch = prompt.match(/- Engagement: ([^\n]+)/);
+    const eng = engMatch ? engMatch[1].trim() : 'moderate';
+    const schedulerMatch = prompt.match(/- Scheduler: ([^\n]+)/);
+    const renewalScheduler = schedulerMatch ? schedulerMatch[1].trim() : getSchedulerLink();
+    const isAtRisk = eng.includes('low') || eng.includes('re-engagement');
+    const isStrong = eng.includes('strong') || eng.includes('high');
+
+    if (isAtRisk) {
+      return `Subject: Before your renewal, let's reconnect\n\nHi ${renewalAccount},\n\nYour renewal is coming up and before we get into any of that, there is something more important worth discussing.\n\nYour platform has capabilities set up and ready to go that we have not fully tapped together yet. A quick conversation could change what the next 12 months look like for your business.\n\nLet's connect before the renewal date. Grab time here:\n${renewalScheduler}\n\n${sig}`;
+    }
+    if (isStrong) {
+      return `Subject: Your renewal is coming up, and the numbers tell a great story\n\nHi ${renewalAccount},\n\nWith your renewal ${parseInt(renewalDays) <= 30 ? 'right around the corner' : `coming up in ${renewalDays} days`}, I want to take a moment to acknowledge the progress you have made.\n\nThe results across your account this year are strong. Before we talk about anything else, those wins deserve to be reviewed.\n\nLet's connect and look at what year two can build on. Grab time on my calendar:\n${renewalScheduler}\n\n${sig}`;
+    }
+    return `Subject: Your renewal is coming up, let's connect\n\nHi ${renewalAccount},\n\nYour renewal is ${parseInt(renewalDays) <= 30 ? 'right around the corner' : `coming up in ${renewalDays} days`} and I want to make sure we connect before then.\n\nBefore we talk about anything going forward, I want to walk you through what your platform has delivered this year. The results are worth reviewing together.\n\nGrab time on my calendar here:\n${renewalScheduler}\n\n${sig}`;
+  }
+
+  // RENEWAL PREP BRIEF
+  if (sys.includes('renewal prep brief') || sys.includes('renewal')) {
+    const accountMatch = prompt.match(/Account: ([^\n]+)/);
+    const account = accountMatch ? accountMatch[1].trim() : 'this account';
+    const daysMatch = prompt.match(/Days until renewal: ([^\n]+)/);
+    const days = daysMatch ? daysMatch[1].trim() : '30';
+    const engMatch = prompt.match(/Engagement: ([^\n]+)/);
+    const eng = engMatch ? engMatch[1].trim() : 'moderate';
+    return `Account snapshot:\n${account} is ${parseInt(days) <= 30 ? 'entering the renewal window now' : `${days} days from renewal`}. Engagement profile is ${eng}. This account needs a proactive touchpoint before any pricing conversation begins.\n\nRenewal risk level:\n${eng.includes('low') || eng.includes('at risk') ? 'High. No strong cadence relationship going into renewal significantly increases churn risk. Act now.' : eng.includes('high') || eng.includes('strong') ? 'Low. Strong engagement and usage history give this account good renewal momentum. Focus on upsell.' : 'Moderate. Stable but not locked in. One strong touchpoint before the renewal window closes could be the difference.'}\n\nRecommended talking points:\n• Open with a specific win from their account before mentioning renewal\n• Reference time saved through automation and how that compounds over a second year\n• Frame renewal as continuing something already working, not signing up for something new\n\nSuggested next action:\n${eng.includes('low') || eng.includes('at risk') ? 'Send the step 7 retention email today. Follow up with a direct phone call within 3 business days. Do not let the renewal window open without at least two warm touchpoints in place.' : 'Send a personalized check-in this week. Schedule a renewal call at least 2 weeks before the renewal date to allow time for any questions.'}`;
+  }
+
+  // PRE-CALL PREP
+  if (sys.includes('pre-call') || sys.includes('prep card')) {
+    const callTypeMatch = prompt.match(/Call type: ([^\n]+)/);
+    const callType = callTypeMatch ? callTypeMatch[1].trim() : 'check-in';
+    return `Opening questions:\n• "What has been the most useful part of working with us lately?"\n• "Is there anything you have been meaning to try but have not had a chance to yet?"\n• "${detailLine ? `How are things going with ${detailLine}?` : 'What does a successful next 90 days look like for your business?'}"\n\nAnticipated objections:\n• "I have not had time to use it" -- Acknowledge the pace, then reframe. The platform is built to save time, not add to the workload. Ask what takes the most time today and show how Thryv addresses it directly.\n• "I am not sure it is worth the cost" -- Do not defend the price. Pull one stat from their account and let the number speak first.\n\nTalking points:\n• Thryv clients save an average of 5 to 8 hours per week once core features are active\n• Automated review requests produce 3 times more profile views compared to businesses without reviews\n• The centralized inbox eliminates the need to monitor email, text, and social separately\n\nRecommended outcome:\nLeave the call with one specific action ${client} agrees to take before the next touchpoint. A feature to try, a call booked, or a question answered.`;
+  }
+
+  // POST-CALL FOLLOW-UP
+  if (sys.includes('follow-up') || sys.includes('call notes')) {
+    const notesMatch = prompt.match(/Call notes:\n([\s\S]+?)\n\nSignature/);
+    const notes = notesMatch ? notesMatch[1].trim() : 'discussed account progress and next steps';
+    return `Subject: Good talking today\n\nHi ${client},\n\nThanks for the time today. Here is a quick recap of what we covered.\n\n${notes.split('\n').map(n => `${n.replace(/^[-•]\s*/, '')}`).join('\n')}\n\nNext step: [confirm the action agreed on the call]. If anything comes up before then, reply here and I will get back to you the same day.\n\n${sig}`;
+  }
+
+  // SMS
+  if (sys.includes('SMS') || sys.includes('text message')) {
+    const firstNameOnly = csmName.split(' ')[0];
+    const smsScheduler = getSchedulerLinkPlain();
+    const smsDetail = detailLine ? detailLine : 'things are moving in the right direction';
+    return `Hey ${client}! Just checked your account and ${smsDetail}. Worth a quick chat -- ${firstNameOnly}. Schedule time: ${getSchedulerLinkPlain()}`;
+  }
+
+
+
+  // HEALTH CHAT
+  if (sys.includes('HEALTH_CHAT') || prompt.includes('HEALTH_CHAT')) {
+    const q = prompt.toLowerCase();
+    const isCallPrep = q.includes('recommend') || q.includes('during') || q.includes('on the call') || q.includes('talking point') || q.includes('what should i say') || q.includes('discuss') || q.includes('bring up') || q.includes('prepare') || q.includes('15 min') || q.includes('15-min') || q.includes('meeting');
+    const isPriority = q.includes('first') || q.includes('priorit') || q.includes('today') || q.includes('call first');
+    const isActionPlan = q.includes('action plan') || q.includes('all three') || q.includes('flagged');
+    const isRivera = q.includes('rivera');
+    const isJohnson = q.includes('johnson') || q.includes('plumbing');
+    const isTorres = q.includes('torres') || q.includes('law');
+    const isDraft = q.includes('draft') || q.includes('email') || q.includes('outreach');
+
+    if (isCallPrep && isRivera) {
+      return `Here is what to focus on during the 15-minute call with Rivera Tax Group:\n\nOpen with a win, not a concern. Pull one positive from their account before anything else. Even a small stat resets the tone and positions you as someone who knows their business.\n\nAsk one discovery question. "What has felt the most useful since you started with us?" gives you insight into where they see value and surfaces any gaps without putting them on the defensive.\n\nAddress the engagement gap directly but lightly. Something like "It looks like it has been a little while since your last login and I want to make sure you have everything you need" is direct without being accusatory.\n\nIntroduce the renewal casually. Do not lead with it. Once the rapport is established, frame it as continuing something that is already set up and working. "Your renewal is coming up and I want to make sure we go into it in a good place."\n\nClose with one clear action. Whether that is a feature to try, a follow-up call, or a resource to review, leave the call with something specific the client agreed to do.`;
+    }
+    if (isCallPrep && isJohnson) {
+      return `Here is what to focus on during a call with Johnson's Plumbing:\n\nLead with their results. Pull whatever usage stat is available, leads captured, reviews, automated messages, and open with that. It reestablishes value immediately.\n\nAsk what has surprised them. Newer clients often do not realize what the platform is doing for them behind the scenes. This question surfaces wins they may not have connected to Thryv.\n\nIdentify one friction point. Ask what takes the most time in their day. That answer tells you exactly which feature to spotlight and gives you a clear path to a follow-up touchpoint.\n\nClose with a scheduled next step. Do not leave the call open-ended. Book the next touchpoint before you hang up.`;
+    }
+    if (isCallPrep && isTorres) {
+      return `Here is what to focus on during a call with Torres Law Firm:\n\nCelebrate the milestone first. This is a one-year anniversary touchpoint. Open by acknowledging the year before anything else. Clients who feel recognized are significantly more likely to renew.\n\nReview the year in numbers. Walk through the key metrics from their account. Frame them as what their business has built, not what the platform delivered.\n\nAsk a forward-looking question. "What does a successful year two look like for your business?" moves the conversation from renewal to vision, which is a much stronger position to close from.\n\nIntroduce an expansion conversation if engagement is strong. The anniversary call is one of the best times to do this because the goodwill is high and the client is already reflecting on value.`;
+    }
+    if (isCallPrep) {
+      return `For any client call, here is the framework that works:\n\nOpen with a specific win from their account. Never start with an ask or a concern. Lead with something that demonstrates you know their business.\n\nAsk one good discovery question. "What has been most useful for your business lately?" surfaces what they value and reveals any gaps without putting them on the defensive.\n\nPresent one clear recommendation. Keep it to one. Multiple suggestions create friction and reduce the likelihood of any action being taken.\n\nClose with a committed next step. A call without a booked follow-up or agreed action is a missed opportunity. Make sure something specific is confirmed before you hang up.`;
+    }
+    if (isDraft && isRivera) {
+      return `Here is a draft outreach for Rivera Tax Group:\n\nSubject: Checking in before your renewal\n\nHi Rivera Tax Group,\n\nYour renewal is coming up and before we get into any of that, there is something more important worth discussing.\n\nA quick 15-minute call could change what the next year looks like for your business. Grab time here:\n${getSchedulerLink()}\n\n${sig}`;
+    }
+    if (isDraft && isJohnson) {
+      return `Here is a draft outreach for Johnson's Plumbing:\n\nSubject: Your account has some things worth a look\n\nHi Johnson's Plumbing,\n\nJust pulled up your account and wanted to connect. There are some highlights worth reviewing together and a few things set up that could be working harder for your business.\n\nGrab 10 minutes on my calendar:\n${getSchedulerLink()}\n\n${sig}`;
+    }
+    if (isDraft && isTorres) {
+      return `Here is a draft outreach for Torres Law Firm:\n\nSubject: One year with Thryv, and it is worth celebrating\n\nHi Torres Law Firm,\n\nYou are at the one-year mark and that deserves acknowledgment. A quick video is on the way, but first I wanted to reach out personally.\n\nLet's connect and talk about what year two looks like.\n\n${getSchedulerLink()}\n\n${sig}`;
+    }
+    if (isActionPlan) {
+      return `Prioritized action plan for all three flagged accounts:\n\n1. Rivera Tax Group (Step 3, 7 days overdue)\nHighest priority. Renewal approaching with a delayed cadence. Send the step 3 check-in today. Follow up with a phone call within 48 hours.\n\n2. Johnson's Plumbing (Step 1, 12 days overdue)\nSecond priority. Step 1 being this late means no warm contact since onboarding completed. That early window is critical for long-term retention. Send the highlight email today with a usage stat.\n\n3. Torres Law Firm (Step 8, 4 days overdue)\nThird priority. Anniversary email is 4 days late and fully recoverable. Send the celebration email today with the video link.`;
+    }
+    if (isRivera) {
+      return `Rivera Tax Group is the most urgent account on the dashboard. Step 3 is 7 days overdue and a renewal is approaching. Send the step 3 check-in today and follow up with a direct phone call within 48 hours.`;
+    }
+    if (isJohnson) {
+      return `Johnson's Plumbing is 12 days overdue on Step 1. Send the highlight email today with a specific usage stat. Step 1 being this late means no warm contact since onboarding completed, which is the window where early engagement has the highest impact on long-term retention. If you do not have a stat readily available, lead with a general account win and use the scheduler link to invite a quick call.`;
+    }
+    if (isTorres) {
+      return `Torres Law Firm is 4 days overdue on Step 8. Send the celebration email with the video link today. The goodwill generated at the one-year mark directly supports the renewal conversation.`;
+    }
+    if (isPriority) {
+      return `Rivera Tax Group should be your first call today. Step 3 is 7 days overdue and a renewal is approaching, which is the highest-risk combination in the dashboard.\n\nAfter Rivera, prioritize Johnson's Plumbing. Step 1 being 12 days late means no warm contact since onboarding completed. That early window has the highest impact on long-term retention.\n\nTorres Law Firm is 4 days late on the anniversary email. Send that today but it does not require a live call.`;
+    }
+    return `Three accounts need attention today. Rivera Tax Group is the highest priority given the delayed cadence step and upcoming renewal. Johnson's Plumbing is 12 days overdue on step 1. Torres Law Firm is 4 days late on the anniversary email. Ask me for a specific action plan, a draft email, call prep for any account, or a prioritized call list.`;
+  }
+
+  // GENERAL FALLBACK
+  return `Based on where this account stands, the most important thing right now is making sure the client has a clear next action and that the CSM is positioned as a strategic partner, not just a support contact. ${detail ? `The detail you shared -- ${detail} -- is worth leading with in your next touchpoint.` : ''} Let me know if you want a draft or a more specific recommendation.`;
+}
+
+
+function showGenerating(id, message) {
+  const ta = document.getElementById(id);
+  if (!ta) return;
+  ta.style.display = 'none';
+  const wrap = ta.parentElement;
+  const existing = wrap.querySelector('.generating-state');
+  if (existing) existing.remove();
+  const el = document.createElement('div');
+  el.className = 'generating-state';
+  el.id = 'gen-' + id;
+  el.innerHTML = '<div class="spinner"></div><span>' + (message || 'Generating draft...') + '</span>';
+  wrap.insertBefore(el, ta);
+}
+
+function hideGenerating(id) {
+  const ta = document.getElementById(id);
+  if (ta) ta.style.display = '';
+  const el = document.getElementById('gen-' + id);
+  if (el) el.remove();
+}
+
+// ── SEND MODE TOGGLE ─────────────────────────────────────
+let sendMode = 'auto'; // 'auto' or 'review'
+
+function toggleSendMode() {
+  sendMode = sendMode === 'auto' ? 'review' : 'auto';
+  const track = document.getElementById('modeTrack');
+  const thumb = document.getElementById('modeThumb');
+  const labelAuto = document.getElementById('modeLabelAuto');
+  const labelReview = document.getElementById('modeLabelReview');
+  const banner = document.getElementById('modeBanner');
+  const bannerText = document.getElementById('modeBannerText');
+
+  if (sendMode === 'review') {
+    track.classList.add('review-mode');
+    thumb.classList.add('review-mode');
+    labelAuto.style.color = 'var(--gray-300)';
+    labelAuto.style.fontWeight = '500';
+    labelReview.style.color = '#0066FF';
+    labelReview.style.fontWeight = '700';
+    banner.className = 'mode-banner review-banner'; banner.style.display = 'flex';
+    bannerText.textContent = 'Review Mode active · Every step requires your approval before sending. Nothing sends automatically.';
+    appendChat('a', 'Review Mode is now active. Every cadence step, including auto-send steps, will require your approval before anything is sent. Nothing will go out automatically.');
+  } else {
+    track.classList.remove('review-mode');
+    thumb.classList.remove('review-mode');
+    labelAuto.style.color = 'var(--orange)';
+    labelAuto.style.fontWeight = '700';
+    labelReview.style.color = 'var(--gray-300)';
+    labelReview.style.fontWeight = '500';
+    banner.className = 'mode-banner auto-banner'; banner.style.display = 'flex';
+    bannerText.textContent = 'Auto-Send Mode active · Steps 1, 2, 5, and 6 will send automatically on their due dates. Steps 3, 4, 7, and 8 require your approval.';
+    appendChat('a', 'Auto-Send Mode is now active. Steps 1, 2, 5, and 6 will send automatically on their scheduled dates. Steps 3, 4, 7, and 8 will still require your approval before sending.');
+  }
+
+  // Update the queue to reflect mode change
+  renderQueue();
+}
+
+function isSendApprovalRequired(stepType) {
+  if (sendMode === 'review') return true;
+  return stepType === 'manual';
+}
+
+// ── SALESFORCE LIVE SYNC ──────────────────────────────────
+let sfSynced = false;
+
+async function syncFromSalesforce() {
+  const btn = document.getElementById('sfSyncBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="ti ti-refresh" style="font-size:14px;animation:spin .7s linear infinite"></i> Syncing...';
+  appendChat('a', 'Connecting to Salesforce and pulling live touchpoint data...');
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 2000,
+        system: `You are a Salesforce data assistant. Use the soqlQuery tool to run this SOQL query against the Salesforce Sandbox:\n\nSELECT Id, Name, DS_Packages__Status__c, DS_Packages__Due_Date_Time__c, DS_Packages__Account__r.Name, DS_Packages__Cadence_Member__r.Name, DS_Packages__Cadence_Member__r.DS_Packages__Assigned__r.Name, DS_Packages__Cadence__r.Name, DS_Packages__Automated_Email__c FROM DS_Packages__Touchpoint__c ORDER BY DS_Packages__Due_Date_Time__c ASC LIMIT 20\n\nReturn ONLY a valid JSON array, no explanation or markdown:\n[{"id":"recordId","touchpointName":"Email","account":"Account Name","assignedTo":"CSM Name","cadence":"Cadence Name","status":"Open","dueDate":"2026-06-11T00:00:00.000Z","autoEmail":false}]\n\nIf no records, return exactly: []`,
+        messages: [{ role: 'user', content: 'Run the query and return the JSON array only.' }],
+        mcp_servers: [{ type: 'url', url: 'https://api.salesforce.com/platform/mcp/v1/sandbox/platform/sobject-reads', name: 'salesforce-sandbox' }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.find(b => b.type === 'text')?.text || '[]';
+    let records = [];
+    try { const m = text.match(/\[[\s\S]*\]/); if (m) records = JSON.parse(m[0]); } catch(e) { records = []; }
+    if (records.length > 0) {
+      injectSFRecords(records);
+      sfSynced = true;
+      document.getElementById('sfChip').className = 'sf-chip on';
+      document.getElementById('sfDot').style.background = 'var(--green)';
+      document.getElementById('sfLabel').textContent = 'Salesforce connected';
+      document.getElementById('agentDot').style.background = 'var(--green)';
+      document.getElementById('agentStatus').textContent = `Agent ready · Salesforce connected · ${records.length} live records loaded`;
+      appendChat('a', `Salesforce sync complete. ${records.length} live touchpoint record${records.length !== 1 ? 's' : ''} pulled from your Salesforce org and loaded into the queue.`);
+      btn.innerHTML = '<i class="ti ti-check" style="font-size:14px"></i> Synced from Salesforce';
+    } else {
+      appendChat('a', "Salesforce connected. No open touchpoints found in the sandbox right now. When pointed at production, Joseph and Sarah's 502 live records will populate here automatically.");
+      btn.innerHTML = '<i class="ti ti-refresh" style="font-size:14px"></i> Sync from Salesforce';
+    }
+  } catch(e) {
+    appendChat('a', 'Unable to reach Salesforce. Make sure the Salesforce connector is active in your Claude settings and try again.');
+    btn.innerHTML = '<i class="ti ti-refresh" style="font-size:14px"></i> Sync from Salesforce';
+  }
+  btn.disabled = false;
+}
+
+function injectSFRecords(records) {
+  const stepNames = ['Highlight Email','Content Reminder','15-Min Check-In','Value Email + Opportunity','Feature Discovery Drop','Highlight Email (2)','Retention / Renewal Value','Celebration Video'];
+  const stepIntents = ['Reinforce wins with usage stats','Learn.Thryv adoption resource drop','Relationship continuity + scheduler link','Expansion readiness, upsell signal','Increase platform depth without overwhelming','Wins + scheduler link','Anchor ROI before renewal conversation','1-year anniversary touchpoint'];
+  const stepInstructions = ['Pull a usage stat, lead count, reviews, or automation result. Generate email with screenshots of highlights.','Increase self-sufficiency. Send a product video, link to a Learn.Thryv article, or an activity to increase usage.','Send a scheduler link for a quick 15-minute connect.','Use data and usage to show opportunity in usage expansion or upsell. Send a video overview and a scheduler link.','Send one feature only. Never bundle multiple features in a single step.','Pull a usage stat, lead count, reviews, or automation result. Include a scheduler link this time.','Send towards end of year 1 to anchor on ROI before pricing conversations.','Send a personalized video via text or email. Celebrate the business milestone at the 1-year mark.'];
+  const sfCadence = records.map((r, i) => {
+    const stepIndex = i % 8;
+    const due = r.dueDate ? new Date(r.dueDate) : new Date();
+    const diffDays = Math.round((due - new Date()) / (1000 * 60 * 60 * 24));
+    const dueLabel = r.status === 'Completed' ? 'Completed' : diffDays === 0 ? 'Today' : diffDays === 1 ? 'Tomorrow' : diffDays < 0 ? `${Math.abs(diffDays)} days overdue` : `In ${diffDays} days`;
+    return { step: stepIndex + 1, name: stepNames[stepIndex], intent: stepIntents[stepIndex], type: r.status === 'Completed' ? 'sent' : r.autoEmail ? 'auto' : 'manual', account: r.account || r.touchpointName || 'Unknown Account', assignedTo: r.assignedTo || 'Unassigned', dueIn: dueLabel, sfId: r.id, sfStatus: r.status, cadence: r.cadence, instructions: stepInstructions[stepIndex] };
+  });
+  CADENCE.length = 0;
+  sfCadence.forEach(r => CADENCE.push(r));
+  const completedCount = sfCadence.filter(r => r.sfStatus === 'Completed').length;
+  const overdueCount = sfCadence.filter(r => r.dueIn && r.dueIn.includes('overdue')).length;
+  document.getElementById('mPending').textContent = overdueCount;
+  document.getElementById('mSent').textContent = completedCount;
+  const badge = document.querySelector('.ph-badge.demo');
+  if (badge) { badge.style.cssText = 'background:var(--green-light);color:var(--green);border:1px solid #ABEFC6;animation:none;display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px'; badge.innerHTML = '<i class="ti ti-database" style="font-size:12px"></i> Live · Salesforce'; }
+  selected = null;
+  renderQueue();
+}
+
+renderQueue();
+initProfile();
+selectVA('none');
+
+// Auto-detect Salesforce connection on load
+async function autoDetectSalesforce() {
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 200,
+        system: 'You are a Salesforce connection tester. Use the soqlQuery tool to run: SELECT Id FROM DS_Packages__Touchpoint__c LIMIT 1. If it works return exactly: CONNECTED. If it fails return exactly: DISCONNECTED.',
+        messages: [{ role: 'user', content: 'Test the connection and return CONNECTED or DISCONNECTED only.' }],
+        mcp_servers: [{ type: 'url', url: 'https://api.salesforce.com/platform/mcp/v1/sandbox/platform/sobject-reads', name: 'salesforce-sandbox' }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.find(b => b.type === 'text')?.text || '';
+    if (text.includes('CONNECTED') || data.content?.some(b => b.type === 'mcp_tool_result')) {
+      setSFConnected(true);
+    }
+  } catch(e) {
+    // Silent fail — chip stays grey if no connection
+  }
+}
+
+function setSFConnected(connected) {
+  const chip = document.getElementById('sfChip');
+  const dot = document.getElementById('sfDot');
+  const label = document.getElementById('sfLabel');
+  const agentDot = document.getElementById('agentDot');
+  const agentStatus = document.getElementById('agentStatus');
+  if (connected) {
+    chip.className = 'sf-chip on';
+    dot.style.background = 'var(--green)';
+    label.textContent = 'Salesforce connected';
+    agentDot.style.background = 'var(--green)';
+    agentStatus.textContent = 'Agent ready · Salesforce connected';
+  } else {
+    chip.className = 'sf-chip';
+    dot.style.background = 'var(--red)';
+    label.textContent = 'Connect Salesforce';
+    agentDot.style.background = 'var(--red)';
+    agentStatus.textContent = 'Agent ready · Salesforce not connected';
+  }
+}
+
+// Run auto-detect after a short delay to let the page settle
+setTimeout(autoDetectSalesforce, 1500);
+
+</script>
+</body>
+</html>
