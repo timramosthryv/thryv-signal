@@ -2074,9 +2074,9 @@ async function syncFromSalesforce() {
       body: JSON.stringify({
         model: 'claude-sonnet-4-20250514',
         max_tokens: 2000,
-        system: `You are a Salesforce data assistant. Use the soqlQuery tool to run this SOQL query against the Salesforce Sandbox:\n\nSELECT Id, Name, DS_Packages__Status__c, DS_Packages__Due_Date_Time__c, DS_Packages__Account__r.Name, DS_Packages__Cadence_Member__r.Name, DS_Packages__Cadence_Member__r.DS_Packages__Assigned__r.Name, DS_Packages__Cadence__r.Name, DS_Packages__Automated_Email__c FROM DS_Packages__Touchpoint__c ORDER BY DS_Packages__Due_Date_Time__c ASC LIMIT 20\n\nReturn ONLY a valid JSON array, no explanation or markdown:\n[{"id":"recordId","touchpointName":"Email","account":"Account Name","assignedTo":"CSM Name","cadence":"Cadence Name","status":"Open","dueDate":"2026-06-11T00:00:00.000Z","autoEmail":false}]\n\nIf no records, return exactly: []`,
+        system: `You are a Salesforce data assistant. Use the soqlQuery tool to run this SOQL query against the Salesforce Sandbox:\n\nSELECT Id, Name, DS_Packages__Status__c, DS_Packages__Due_Date_Time__c, DS_Packages__Account__r.Name, DS_Packages__Cadence_Member__r.DS_Packages__Assigned__r.Name, DS_Packages__Cadence__r.Name, DS_Packages__Automated_Email__c FROM DS_Packages__Touchpoint__c WHERE DS_Packages__Cadence__r.Name LIKE '%Digital CSM%' AND DS_Packages__Status__c = 'Open' ORDER BY DS_Packages__Due_Date_Time__c ASC LIMIT 50\n\nReturn ONLY a valid JSON array, no explanation or markdown:\n[{"id":"DS_Packages__Touchpoint__c Id","touchpointName":"Name field","account":"DS_Packages__Account__r.Name","assignedTo":"DS_Packages__Cadence_Member__r.DS_Packages__Assigned__r.Name","cadence":"DS_Packages__Cadence__r.Name","status":"DS_Packages__Status__c","dueDate":"DS_Packages__Due_Date_Time__c","autoEmail":"DS_Packages__Automated_Email__c"}]\n\nIf no records, return exactly: []`,
         messages: [{ role: 'user', content: 'Run the query and return the JSON array only.' }],
-        mcp_servers: [{ type: 'url', url: 'https://api.salesforce.com/platform/mcp/v1/sandbox/platform/sobject-reads', name: 'salesforce-sandbox' }]
+        mcp_servers: [{ type: 'url', url: 'https://api.salesforce.com/platform/mcp/v1/platform/sobject-reads', name: 'salesforce' }]
       })
     });
     const data = await res.json();
@@ -2140,9 +2140,9 @@ async function autoDetectSalesforce() {
       body: JSON.stringify({
         model: 'claude-sonnet-4-20250514',
         max_tokens: 200,
-        system: 'You are a Salesforce connection tester. Use the soqlQuery tool to run: SELECT Id FROM DS_Packages__Touchpoint__c LIMIT 1. If it works return exactly: CONNECTED. If it fails return exactly: DISCONNECTED.',
+        system: "You are a Salesforce connection tester. Use the soqlQuery tool to run: SELECT Id FROM DS_Packages__Touchpoint__c WHERE DS_Packages__Cadence__r.Name LIKE '%Digital CSM%' LIMIT 1. If it works return exactly: CONNECTED. If it fails return exactly: DISCONNECTED.",
         messages: [{ role: 'user', content: 'Test the connection and return CONNECTED or DISCONNECTED only.' }],
-        mcp_servers: [{ type: 'url', url: 'https://api.salesforce.com/platform/mcp/v1/sandbox/platform/sobject-reads', name: 'salesforce-sandbox' }]
+        mcp_servers: [{ type: 'url', url: 'https://api.salesforce.com/platform/mcp/v1/platform/sobject-reads', name: 'salesforce' }]
       })
     });
     const data = await res.json();
