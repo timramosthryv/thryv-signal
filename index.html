@@ -2068,7 +2068,7 @@ async function syncFromSalesforce() {
   btn.innerHTML = '<i class="ti ti-refresh" style="font-size:14px;animation:spin .7s linear infinite"></i> Syncing...';
   appendChat('a', 'Connecting to Salesforce and pulling live touchpoint data...');
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch('/api/claude', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -2134,7 +2134,7 @@ selectVA('none');
 // Auto-detect Salesforce connection on load
 async function autoDetectSalesforce() {
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch('/api/claude', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
